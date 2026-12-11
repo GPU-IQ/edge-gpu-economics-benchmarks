@@ -107,12 +107,75 @@ independent pricing sources as of 2026-12-11), to compute the dollar
 cost of streaming full JPEG-compressed video to the cloud vs. filtering
 locally and sending only the tiny output record.
 
-Worked example (5 fps, 16 hours/day, one site): streaming full JPEG
-video costs **$417.41/month** in egress alone; filtering locally first
-costs **$0.03/month**. Across a 20-site fleet, filtering locally saves
-**$8,347.65/month** in egress charges alone -- before counting anything
-else (cloud compute cost for running inference centrally, storage,
-etc.).
+**No enterprise discount is applied to the $0.09/GB rate anywhere in
+this benchmark.** A follow-up deep-research pass ("Enterprise cloud
+egress discount reality," 2026-12-11, see `/research/reports/` in this
+project's research workspace) looked specifically for a credible,
+named source disclosing a real negotiated commercial-enterprise egress
+discount, since large enterprises are commonly assumed to get one. It
+found none: the 20-70% discount figures that circulate in procurement
+blogs trace almost entirely to one unverified SEO/content-marketing
+site with internally contradictory numbers, and committed-use discount
+programs on all three hyperscalers structurally exclude or carve out
+egress from their standard compute/storage discount terms (confirmed
+directly in Google Cloud's own published SKU-exclusions page). The only
+real, named, checkable egress concessions found (AWS's Global Data
+Egress Waiver, Azure's EES waiver) are education-sector programs capped
+at 15% of monthly bill -- not a commercial-enterprise precedent. $0.09/GB
+is therefore used throughout as the honest list-price anchor, not a
+quietly discounted number, and it is also market-representative rather
+than an AWS-specific cherry-pick (Azure lists ~$0.087/GB, GCP
+~$0.085-0.12/GB for comparable tiers).
+
+That same research pass found a better-evidenced argument than a
+discount guess: telco wholesale bandwidth cost basis (TeleGeography's
+non-partisan wholesale IP transit pricing) runs roughly two to three
+orders of magnitude below hyperscaler list egress pricing, and edge
+processing's own data-volume reduction is a larger effect still
+(roughly four to five orders of magnitude in one industry-analyst
+illustrative example). Both of those are structural facts about where
+the bytes go and what it costs to move them, not a contested percentage
+any informed buyer could challenge on the spot -- which is why this
+benchmark leans on data-reduction ratios and cost-basis comparisons
+rather than a negotiated-rate assumption.
+
+### Two deployment scenarios, not one
+
+Internet egress ($0.09/GB) is the right rate for a telco edge site
+(which sits outside any hyperscaler's own network) sending data to a
+single cloud region. It is **not** the only real-world pattern, and a
+common one it misses entirely is cross-region replication for
+disaster recovery or compliance -- independent of whether the data
+originated at the edge or was cloud-native to begin with. This
+benchmark computes both explicitly, rather than presenting only the
+simpler, more favorable-looking case:
+
+- **Scenario A -- edge to a single region.** Pure internet egress, no
+  replication. Worked example (5 fps, 16 hours/day, one site):
+  streaming full JPEG video costs **$417.41/month**; filtering locally
+  first costs **$0.03/month**. Across a 20-site fleet, filtering
+  locally saves **$8,347.65/month**.
+- **Scenario B -- hybrid with a DR/secondary-region replica.** The same
+  edge site sends data to a primary region (internet egress, $0.09/GB),
+  and that primary region also replicates the same data to a secondary
+  region (cross-region, ~$0.02/GB, stacked on top) -- a very common
+  enterprise DR/compliance pattern. Same worked example: streaming full
+  JPEG video costs **$510.17/month**; filtering locally first costs
+  **$0.04/month**. Across a 20-site fleet, filtering locally saves
+  **$10,202.60/month** -- larger in absolute dollars than Scenario A,
+  because the cross-region leg scales with the same byte-volume gap
+  filtering already created. The *proportional* case for filtering is
+  identical in both scenarios -- filtering reduces bytes before either
+  leg of the hybrid path ever runs.
+
+Cross-region transfer (~$0.02/GB) is a distinct AWS line item from
+internet egress and from cross-AZ transfer (~$0.01/GB, not modeled
+here since it applies to traffic between Availability Zones *within*
+one region and isn't a pattern this benchmark's edge-to-cloud scenario
+produces). Most published cloud TCO comparisons omit cross-region
+replication costs entirely; this benchmark includes it explicitly as
+Scenario B so the egress-savings case isn't presented only in its
+simplest, most favorable form.
 
 ## Benchmark #3: one-way latency profiler (WiFi/broadband only)
 

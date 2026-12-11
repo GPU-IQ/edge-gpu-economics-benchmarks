@@ -73,6 +73,14 @@ the raw JSON output of every run.
 
 ## What this repo does NOT claim
 
+- No enterprise discount is applied to the $0.09/GB egress rate.
+  A follow-up deep-research pass found no credible source disclosing an
+  actual negotiated commercial egress discount -- see
+  `docs/methodology.md`'s benchmark #5 section for the full finding.
+  Benchmark #5 computes two scenarios explicitly: edge-to-single-region
+  (pure internet egress) and a hybrid scenario with cross-region DR
+  replication stacked on top, since that's a very common real pattern
+  the simpler scenario alone would miss.
 - No cellular/5G numbers are real here. Per explicit scope decision,
   this pass is WiFi/broadband only. Any cellular/5G figures referenced
   elsewhere would need to come from `netem`-emulated profiles, clearly

@@ -23,6 +23,18 @@ right now, see docs/README.md):
   - AWS internet egress: $0.09/GB for the first 10TB/month (the
     most-corroborated tier across independent sources); first 100GB/month
     free.
+  - AWS cross-region data transfer: ~$0.02/GB, used ONLY in the hybrid
+    scenario below (two different AWS regions, not two clouds). This is a
+    distinct line item from internet egress, and most published cloud TCO
+    comparisons quietly omit it -- see the "Enterprise cloud egress
+    discount reality" research report (2026-12-11) and docs/README.md for
+    why it's included here explicitly rather than left out.
+  - No enterprise egress discount is applied anywhere in this script. That
+    same research report found no credible, named source disclosing an
+    actual negotiated commercial-enterprise egress discount percentage --
+    the 20-70% figures that circulate online trace to one unverified
+    content-marketing site. $0.09/GB is used as the honest list-price
+    anchor throughout, not a guessed discounted rate.
   - RTX PRO 6000 Blackwell GPU hardware cost: the SERVER edition (what's
     actually racked for this kind of workload) has no confirmed public
     price as of this research pass. Using the WORKSTATION edition's
@@ -44,6 +56,7 @@ AWS_H100_ONDEMAND_USD_PER_GPU_HR = 6.88
 AWS_H100_ONDEMAND_RANGE = (3.93, 12.30)  # low/high across disagreeing sources
 AWS_H100_RESERVED_CAPACITY_BLOCK_USD_PER_GPU_HR = 5.97
 AWS_EGRESS_USD_PER_GB_FIRST_10TB = 0.09
+AWS_CROSS_REGION_USD_PER_GB = 0.02  # used only in the hybrid-DR scenario
 
 GPU_HARDWARE_COST_USD = 13250.0  # workstation-edition proxy, see module docstring
 GPU_DEPRECIATION_YEARS = 4
@@ -130,6 +143,27 @@ def breakeven_analysis():
     }
 
 
+def egress_cost_internet(gb_per_month: float) -> float:
+    # single-tier approximation at the $0.09/GB rate; most sites in this
+    # ICP (per-site camera volume) won't reach the next pricing tier.
+    billable_gb = max(0, gb_per_month - 0.1)  # first 100GB/month free
+    return billable_gb * AWS_EGRESS_USD_PER_GB_FIRST_10TB
+
+
+def egress_cost_hybrid_with_dr_replica(gb_per_month: float) -> float:
+    """Scenario B: edge site -> primary cloud region (internet egress,
+    $0.09/GB), and the primary region also replicates the SAME data to a
+    secondary region for disaster-recovery/compliance (cross-region,
+    $0.02/GB), stacked on top. This is a very common real pattern --
+    most enterprises with a DR posture replicate critical data
+    cross-region regardless of whether it originated at the edge or was
+    cloud-native to begin with. Both legs are costed on the SAME byte
+    volume (whatever reaches the primary region), since replication
+    forwards exactly what arrived, not a second independent copy
+    generated at the edge."""
+    return egress_cost_internet(gb_per_month) + gb_per_month * AWS_CROSS_REGION_USD_PER_GB
+
+
 def egress_savings_analysis(frames_per_second: float, hours_per_day: float, num_sites: int):
     frames_per_day = frames_per_second * 3600 * hours_per_day
     jpeg_bytes_per_day = frames_per_day * JPEG_FRAME_BYTES_AVG
@@ -138,35 +172,72 @@ def egress_savings_analysis(frames_per_second: float, hours_per_day: float, num_
     output_bytes_per_frame = 15434 / 300  # measured: total output bytes / num frames in our run
     filtered_gb_per_day = (frames_per_day * output_bytes_per_frame) / 1e9
 
-    def egress_cost(gb_per_month):
-        # single-tier approximation at the $0.09/GB rate; most sites in this
-        # ICP (per-site camera volume) won't reach the next pricing tier.
-        billable_gb = max(0, gb_per_month - 0.1)  # first 100GB/month free
-        return billable_gb * AWS_EGRESS_USD_PER_GB_FIRST_10TB
-
     jpeg_gb_per_month = jpeg_gb_per_day * 30
     filtered_gb_per_month = filtered_gb_per_day * 30
 
+    scenarios = {
+        "scenario_a_edge_to_single_region": {
+            "description": (
+                "Telco edge site (outside any hyperscaler network) sends "
+                "data to one cloud region. Pure internet egress, no "
+                "replication. The simplest, most direct case."
+            ),
+            "if_streaming_full_jpeg_video_usd_per_month": round(egress_cost_internet(jpeg_gb_per_month), 2),
+            "if_filtering_locally_first_usd_per_month": round(egress_cost_internet(filtered_gb_per_month), 2),
+        },
+        "scenario_b_hybrid_with_dr_replica": {
+            "description": (
+                "Same edge site sends data to a primary cloud region "
+                "(internet egress, $0.09/GB), and that primary region "
+                "also replicates the data to a secondary region for "
+                "disaster-recovery/compliance (cross-region, $0.02/GB "
+                "stacked on top) -- a very common enterprise pattern "
+                "independent of data origin. Both legs costed on the "
+                "same filtered-vs-unfiltered byte volume for a fair "
+                "comparison to Scenario A."
+            ),
+            "if_streaming_full_jpeg_video_usd_per_month": round(
+                egress_cost_hybrid_with_dr_replica(jpeg_gb_per_month), 2
+            ),
+            "if_filtering_locally_first_usd_per_month": round(
+                egress_cost_hybrid_with_dr_replica(filtered_gb_per_month), 2
+            ),
+        },
+    }
+
     per_site = {
         "frames_per_day": round(frames_per_day),
-        "if_streaming_full_jpeg_video": {
-            "gb_per_day": round(jpeg_gb_per_day, 2),
-            "gb_per_month": round(jpeg_gb_per_month, 2),
-            "egress_usd_per_month": round(egress_cost(jpeg_gb_per_month), 2),
-        },
-        "if_filtering_locally_first": {
-            "gb_per_month": round(filtered_gb_per_month, 6),
-            "egress_usd_per_month": round(egress_cost(filtered_gb_per_month), 2),
-        },
+        "jpeg_gb_per_month": round(jpeg_gb_per_month, 2),
+        "filtered_gb_per_month": round(filtered_gb_per_month, 6),
         "measured_data_reduction_ratio": round(MEASURED_DATA_REDUCTION_RATIO, 1),
+        "scenarios": scenarios,
     }
 
     fleet = {
         "num_sites": num_sites,
-        "egress_savings_usd_per_month_full_fleet": round(
+        "scenario_a_savings_usd_per_month_full_fleet": round(
             num_sites
-            * (egress_cost(jpeg_gb_per_month) - egress_cost(filtered_gb_per_month)),
+            * (
+                scenarios["scenario_a_edge_to_single_region"]["if_streaming_full_jpeg_video_usd_per_month"]
+                - scenarios["scenario_a_edge_to_single_region"]["if_filtering_locally_first_usd_per_month"]
+            ),
             2,
+        ),
+        "scenario_b_savings_usd_per_month_full_fleet": round(
+            num_sites
+            * (
+                scenarios["scenario_b_hybrid_with_dr_replica"]["if_streaming_full_jpeg_video_usd_per_month"]
+                - scenarios["scenario_b_hybrid_with_dr_replica"]["if_filtering_locally_first_usd_per_month"]
+            ),
+            2,
+        ),
+        "note": (
+            "Scenario B's dollar savings are larger in absolute terms "
+            "than Scenario A's (the cross-region leg scales with the "
+            "same byte-volume gap), but the PROPORTIONAL case for "
+            "filtering locally is identical in both -- filtering reduces "
+            "bytes before either leg ever runs, so the measured data-"
+            "reduction ratio above applies to both scenarios unchanged."
         ),
     }
 

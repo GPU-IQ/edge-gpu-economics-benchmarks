@@ -94,20 +94,27 @@
   "egress_savings": {
     "per_site": {
       "frames_per_day": 288000,
-      "if_streaming_full_jpeg_video": {
-        "gb_per_day": 154.6,
-        "gb_per_month": 4638.03,
-        "egress_usd_per_month": 417.41
-      },
-      "if_filtering_locally_first": {
-        "gb_per_month": 0.444499,
-        "egress_usd_per_month": 0.03
-      },
-      "measured_data_reduction_ratio": 10434.3
+      "jpeg_gb_per_month": 4638.03,
+      "filtered_gb_per_month": 0.444499,
+      "measured_data_reduction_ratio": 10434.3,
+      "scenarios": {
+        "scenario_a_edge_to_single_region": {
+          "description": "Telco edge site (outside any hyperscaler network) sends data to one cloud region. Pure internet egress, no replication. The simplest, most direct case.",
+          "if_streaming_full_jpeg_video_usd_per_month": 417.41,
+          "if_filtering_locally_first_usd_per_month": 0.03
+        },
+        "scenario_b_hybrid_with_dr_replica": {
+          "description": "Same edge site sends data to a primary cloud region (internet egress, $0.09/GB), and that primary region also replicates the data to a secondary region for disaster-recovery/compliance (cross-region, $0.02/GB stacked on top) -- a very common enterprise pattern independent of data origin. Both legs costed on the same filtered-vs-unfiltered byte volume for a fair comparison to Scenario A.",
+          "if_streaming_full_jpeg_video_usd_per_month": 510.17,
+          "if_filtering_locally_first_usd_per_month": 0.04
+        }
+      }
     },
     "fleet": {
       "num_sites": 20,
-      "egress_savings_usd_per_month_full_fleet": 8347.65
+      "scenario_a_savings_usd_per_month_full_fleet": 8347.6,
+      "scenario_b_savings_usd_per_month_full_fleet": 10202.6,
+      "note": "Scenario B's dollar savings are larger in absolute terms than Scenario A's (the cross-region leg scales with the same byte-volume gap), but the PROPORTIONAL case for filtering locally is identical in both -- filtering reduces bytes before either leg ever runs, so the measured data-reduction ratio above applies to both scenarios unchanged."
     },
     "assumptions": {
       "frames_per_second": 5.0,

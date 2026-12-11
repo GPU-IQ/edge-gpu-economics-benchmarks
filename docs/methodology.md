@@ -219,17 +219,41 @@ cellular/5G numbers are claimed as measured anywhere in this repo.
 A follow-up diagnostic (2026-12-11, `scripts/latency_sliding_scale.py`)
 found that the figure above was dominated by something other than
 network distance. Raw TCP connect timing to the same host, on the same
-physical path, with **no SSH tunnel**, measured **18-28ms** -- not
-89-105ms. The SSH local-port-forward used to reach the server was
-itself adding roughly **60-80ms of per-request protocol overhead**
-(fresh SSH channel negotiation per connection), which is a property of
-how a researcher reached a private dev box, not a property of the
-network or of any real production deployment. No production system
-would serve inference traffic through an SSH tunnel; a real deployment
-would use a direct TLS endpoint or a telco's own private network path,
-neither of which resembles what was measured. This is stated directly
-rather than quietly revised, because it's exactly the kind of
-measurement error this project's own standards exist to catch.
+physical path, with **no SSH tunnel and no payload**, measured
+**18-28ms** -- not 89-105ms.
+
+**A second, more precise diagnostic then split the remaining gap into
+two genuinely different things, not one.** Re-running the SSH-tunneled
+request with a trivial 629-byte payload (instead of the realistic
+~536KB JPEG frame) gave **54.11ms p50** -- already well above the
+18-28ms no-tunnel baseline, confirming real SSH-tunnel protocol
+overhead (fresh channel negotiation per connection) of roughly
+**26-36ms**, which is a property of how a researcher reached a private
+dev box, not of the network or of any real production deployment. No
+production system serves inference traffic through an SSH tunnel; a
+real deployment would use a direct TLS endpoint or a telco's own
+private network path, neither of which resembles what was measured.
+
+But the realistic full-payload run (536,602 bytes) measured **99.50ms
+p50** -- **45ms more than the tiny-payload run on the identical tunnel
+and server**. That additional 45ms is NOT an SSH artifact: it's real
+payload-transfer time for a ~536KB upload, a cost that exists on *any*
+architecture moving that much data over a comparably constrained
+uplink, tunnel or not. This is stated directly, correcting an earlier,
+too-broad version of this finding that attributed the whole gap to the
+tunnel -- roughly half of it is a genuine, non-tunnel-specific
+bandwidth cost, and conflating the two would have been exactly the
+kind of measurement error this project's own standards exist to catch.
+
+The practical implication: this isn't a new problem competing with
+benchmark #5's data-reduction argument -- it's the same conclusion
+reached from the latency side. If a camera uploads a full-resolution
+frame over a WAN link, that ~45ms (or worse, on a slower uplink) is
+real and persists regardless of where the compute sits. What removes
+it is filtering at the point of capture -- a short, high-bandwidth
+local link from camera to GPU, with only the tiny output record ever
+crossing the constrained uplink -- which is exactly what benchmark #5
+already measures as a ~10,434x byte-volume reduction.
 
 The corrected picture, built as an explicit sliding scale by real
 distance rather than one number (full detail and reasoning in

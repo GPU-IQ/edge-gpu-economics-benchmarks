@@ -1,0 +1,15 @@
+{
+  "purpose": "Isolate SSH-tunnel protocol overhead from real payload-transfer time, since the original 89ms correction conflated the two.",
+  "method": "Same SSH tunnel, same server, same source machine, 30 requests each, varying only payload size.",
+  "date": "2026-12-11",
+  "results": {
+    "raw_tcp_no_tunnel_no_payload": {"rtt_ms_range": [18, 28], "note": "handshake only, baseline from latency_sliding_scale.py"},
+    "ssh_tunneled_tiny_payload": {"payload_bytes": 629, "p50_ms": 54.11, "p95_ms": 126.65, "min_ms": 45.74, "max_ms": 151.29},
+    "ssh_tunneled_full_payload": {"payload_bytes": 536602, "p50_ms": 99.50, "p95_ms": 109.07, "min_ms": 85.34, "max_ms": 158.03}
+  },
+  "decomposition": {
+    "ssh_protocol_overhead_ms": "~26-36 (tiny-payload p50 of 54.11ms minus the 18-28ms no-tunnel baseline)",
+    "real_payload_transfer_cost_ms": "~45 (full-payload p50 of 99.50ms minus tiny-payload p50 of 54.11ms)",
+    "conclusion": "Roughly half the originally-reported gap is a genuine, non-tunnel-specific bandwidth cost, not an artifact. See docs/methodology.md's correction section."
+  }
+}

@@ -42,6 +42,23 @@ right now, see docs/README.md):
     price less than a year earlier -- a 55% increase) as a conservative
     proxy. This likely UNDERSTATES the real server-edition cost, which
     typically carries a premium -- flagged, not hidden.
+
+Power draw, CORRECTED 2026-12-11: this previously used 450W, described
+as "mid-point of this project's own nvidia-smi readings." That
+description was false -- no such readings existed anywhere in this
+project before this correction; it was an unverified guess dressed up
+as a measurement, the same category of error as the SSH-distance
+conflation in the latency benchmark. A real power capture (polling
+nvidia-smi during an actual inspection_workload.py run) found: true
+idle ~29W, "model loaded, idle between synchronous single-stream
+requests" ~80-84W, peak during active compute ~92-105W. This script now
+uses 105W (the real measured peak for THIS workload) instead of 450W.
+This is a LOWER-BOUND figure specific to a lightweight, single-stream,
+unbatched inference workload (a feature-distance anomaly scorer) -- a
+heavier production workload (larger batch sizes, higher concurrency,
+video codec/transcode stages) would plausibly draw substantially more,
+and that ceiling has not been measured. Flagged as workload-specific,
+not a universal GPU power constant.
 """
 import argparse
 import json
@@ -60,7 +77,7 @@ AWS_CROSS_REGION_USD_PER_GB = 0.02  # used only in the hybrid-DR scenario
 
 GPU_HARDWARE_COST_USD = 13250.0  # workstation-edition proxy, see module docstring
 GPU_DEPRECIATION_YEARS = 4
-GPU_SUSTAINED_POWER_W = 450  # mid-point of this project's own nvidia-smi readings during inference load
+GPU_SUSTAINED_POWER_W = 105  # REAL measured peak during active single-stream compute, 2026-12-11 (see module docstring correction)
 ELECTRICITY_USD_PER_KWH = 0.14  # US industrial average, EIA, approximate
 PUE_OVERHEAD_FACTOR = 1.3  # cooling/facility overhead multiplier, typical enterprise (not hyperscaler-grade)
 
@@ -121,17 +138,36 @@ def breakeven_analysis():
             "-- see reserved_comparison for that case."
         ),
         "important_limitation": (
-            "This crossover (~7%) is noticeably lower than the 22-80% range "
-            "found in the earlier research pass's vendor TCO models (e.g. "
-            "Lenovo). That's because this calculation prices ONLY the bare "
-            "GPU (hardware amortization + power) -- it excludes server "
-            "chassis/CPU/RAM/networking, admin and support labor, facility "
-            "overhead beyond electricity, and redundancy/failover costs, "
-            "all of which raise the real edge cost per hour and push the "
-            "true crossover utilization higher, likely into that 22-80% "
-            "range rather than ~7%. Reported here as a deliberately narrow, "
-            "GPU-only comparison -- not the full system TCO -- so it is not "
-            "mistaken for a complete cost model."
+            f"This crossover (~{crossover_util_pct}%) is noticeably lower "
+            "than the 22-80% range found in the earlier research pass's "
+            "vendor TCO models (e.g. Lenovo). That's because this "
+            "calculation prices ONLY the bare GPU (hardware amortization + "
+            "power) -- it excludes server chassis/CPU/RAM/networking, "
+            "admin and support labor, facility overhead beyond "
+            "electricity, and redundancy/failover costs, all of which "
+            "raise the real edge cost per hour and push the true "
+            "crossover utilization higher, likely into that 22-80% range. "
+            "Reported here as a deliberately narrow, GPU-only comparison "
+            "-- not the full system TCO -- so it is not mistaken for a "
+            "complete cost model."
+        ),
+        "power_draw_correction": (
+            f"GPU_SUSTAINED_POWER_W is {GPU_SUSTAINED_POWER_W}W, a REAL "
+            "measured peak (not an assumption) captured by polling "
+            "nvidia-smi during an actual inspection_workload.py run on "
+            "2026-12-11 -- true idle was ~29W, 'model loaded, idle "
+            "between requests' was ~80-84W, and active single-stream "
+            "compute peaked at ~92-105W. This replaced an earlier, "
+            "unverified 450W figure that was described as a measurement "
+            "but was not one. Using the real, lower number makes edge "
+            "ownership look MORE favorable (a lower crossover "
+            "utilization), which is exactly why it needed to be checked "
+            "rather than assumed. This figure is workload-specific to a "
+            "lightweight, unbatched, single-stream inference workload -- "
+            "a heavier production workload (larger batches, higher "
+            "concurrency, video codec stages) would plausibly draw "
+            "meaningfully more power, and that ceiling has not been "
+            "measured here."
         ),
         "reserved_comparison": {
             "aws_h100_capacity_block_usd_per_hr": AWS_H100_RESERVED_CAPACITY_BLOCK_USD_PER_GPU_HR,

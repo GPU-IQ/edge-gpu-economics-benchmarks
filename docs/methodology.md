@@ -62,12 +62,36 @@ utilization %.
   a notify-me signup). This likely **understates** real edge hardware
   cost, since server-class parts typically carry a premium over
   workstation parts -- flagged, not hidden.
-- Power: 450W sustained (mid-point of this project's own `nvidia-smi`
-  readings under inference load across the `physical-ai-benchmarks`
-  and this repo's work), at a 1.3x facility/cooling overhead multiplier
-  (typical enterprise, not hyperscaler-grade efficiency), at $0.14/kWh
+- Power: **105W, a real measured peak, corrected 2026-12-11** (previously
+  450W, described as "mid-point of this project's own nvidia-smi
+  readings" -- that description was false; no such readings existed
+  anywhere in this project before this correction, making the original
+  450W an unverified guess, not a measurement. A real power capture
+  -- polling `nvidia-smi` during an actual `inspection_workload.py` run
+  -- found: true idle ~29W, "model loaded, idle between synchronous
+  single-stream requests" ~80-84W, and active compute peaking at
+  ~92-105W. 105W is used as the conservative real ceiling for this
+  specific workload. This figure is workload-specific to a lightweight,
+  unbatched, single-stream inference workload -- a heavier production
+  workload (larger batches, higher concurrency, video codec stages)
+  would plausibly draw meaningfully more, and that ceiling has not been
+  measured.), at a 1.3x facility/cooling overhead multiplier (typical
+  enterprise, not hyperscaler-grade efficiency), at $0.14/kWh
   (approximate US industrial average).
-- Result: **$0.46/GPU-hour** all-in.
+- Result: **$0.397/GPU-hour** all-in (previously reported as
+  $0.46/GPU-hour under the uncorrected 450W assumption).
+
+**Why this correction is reported even though it makes edge look
+*more* favorable, not less:** every other correction in this project so
+far (the egress-discount research, the SSH-latency diagnosis) happened
+to push a number toward being *less* favorable to the edge-GPU thesis.
+This one pushes the opposite direction -- a lower, more accurate power
+figure lowers the edge cost per hour, which lowers the crossover
+utilization further. That asymmetry is exactly why it needed to be
+checked rather than left alone: a standard that only audits numbers
+favorable to its own conclusion isn't a standard, and this project's
+credibility rests on catching errors regardless of which direction
+they point.
 
 **Cloud cost model:**
 - AWS H100 on-demand: $6.88/GPU-hour (most-corroborated figure across
@@ -82,12 +106,14 @@ utilization %.
   the hyperscaler shortcomings the earlier research pass found, so the
   lower price is not reported without that caveat.
 
-**Result: crossover utilization ≈ 6.7%** (range 3.7-11.7% across the
-on-demand price disagreement; ≈7.7% against reserved pricing). Above
-that sustained utilization, owning beats renting.
+**Result: crossover utilization ≈ 5.8%** (range 3.2-10.1% across the
+on-demand price disagreement; ≈6.7% against reserved pricing) --
+updated from the earlier ≈6.7% figure now that the power-draw
+correction above is applied. Above that sustained utilization, owning
+beats renting.
 
 **Important limitation, stated directly rather than left implicit:**
-this ~7% crossover is far lower than the 22-80% range found in the
+this ~6% crossover is far lower than the 22-80% range found in the
 earlier research pass's vendor TCO models (e.g. Lenovo's own published
 figures). That's because this calculation prices *only* the bare GPU
 (hardware + power) -- it omits server chassis/CPU/RAM/networking,

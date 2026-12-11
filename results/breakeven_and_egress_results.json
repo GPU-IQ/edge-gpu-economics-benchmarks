@@ -1,0 +1,117 @@
+{
+  "breakeven": {
+    "edge_cost_breakdown_usd_per_hr": {
+      "amortized_hardware_usd_per_hr": 0.3781392694063927,
+      "power_facility_usd_per_hr": 0.08190000000000001,
+      "total_usd_per_hr": 0.4600392694063927
+    },
+    "aws_h100_ondemand_usd_per_hr": 6.88,
+    "aws_h100_ondemand_range_usd_per_hr": [
+      3.93,
+      12.3
+    ],
+    "sensitivity_table": [
+      {
+        "utilization_pct": 5,
+        "cloud_effective_usd_per_hr": 0.344,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": false
+      },
+      {
+        "utilization_pct": 10,
+        "cloud_effective_usd_per_hr": 0.688,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 20,
+        "cloud_effective_usd_per_hr": 1.376,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 30,
+        "cloud_effective_usd_per_hr": 2.064,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 40,
+        "cloud_effective_usd_per_hr": 2.752,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 50,
+        "cloud_effective_usd_per_hr": 3.44,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 60,
+        "cloud_effective_usd_per_hr": 4.128,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 70,
+        "cloud_effective_usd_per_hr": 4.816,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 80,
+        "cloud_effective_usd_per_hr": 5.504,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 90,
+        "cloud_effective_usd_per_hr": 6.192,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      },
+      {
+        "utilization_pct": 100,
+        "cloud_effective_usd_per_hr": 6.88,
+        "edge_fixed_usd_per_hr": 0.46,
+        "edge_cheaper": true
+      }
+    ],
+    "crossover_utilization_pct": 6.7,
+    "crossover_utilization_range_pct": [
+      3.7,
+      11.7
+    ],
+    "interpretation": "Above ~6.7% sustained utilization (range 3.7-11.7% depending on which on-demand price point you use), owning the GPU is cheaper than renting it on-demand. Below that, cloud rental wins. This ignores reserved/Capacity Block pricing, which narrows the gap -- see reserved_comparison for that case.",
+    "important_limitation": "This crossover (~7%) is noticeably lower than the 22-80% range found in the earlier research pass's vendor TCO models (e.g. Lenovo). That's because this calculation prices ONLY the bare GPU (hardware amortization + power) -- it excludes server chassis/CPU/RAM/networking, admin and support labor, facility overhead beyond electricity, and redundancy/failover costs, all of which raise the real edge cost per hour and push the true crossover utilization higher, likely into that 22-80% range rather than ~7%. Reported here as a deliberately narrow, GPU-only comparison -- not the full system TCO -- so it is not mistaken for a complete cost model.",
+    "reserved_comparison": {
+      "aws_h100_capacity_block_usd_per_hr": 5.97,
+      "crossover_utilization_pct_vs_reserved": 7.7,
+      "note": "Reserved/Capacity Block pricing requires a multi-year commitment and no cancellation (AWS), which is itself one of the hyperscaler shortcomings this project's research found -- the lower price comes with the lock-in risk, not for free."
+    }
+  },
+  "egress_savings": {
+    "per_site": {
+      "frames_per_day": 288000,
+      "if_streaming_full_jpeg_video": {
+        "gb_per_day": 154.6,
+        "gb_per_month": 4638.03,
+        "egress_usd_per_month": 417.41
+      },
+      "if_filtering_locally_first": {
+        "gb_per_month": 0.444499,
+        "egress_usd_per_month": 0.03
+      },
+      "measured_data_reduction_ratio": 10434.3
+    },
+    "fleet": {
+      "num_sites": 20,
+      "egress_savings_usd_per_month_full_fleet": 8347.65
+    },
+    "assumptions": {
+      "frames_per_second": 5.0,
+      "hours_per_day": 16.0
+    }
+  }
+}

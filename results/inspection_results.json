@@ -1,0 +1,2127 @@
+{
+  "summary": {
+    "device": "cuda",
+    "num_requests": 300,
+    "wall_s": 1.94645722117275,
+    "throughput_req_per_s": 154.12617176310124,
+    "p50_latency_s": 0.006464211270213127,
+    "p95_latency_s": 0.006516918633133173,
+    "p99_latency_s": 0.006601797002367675,
+    "raw_uncompressed_bytes_total": 1866240000,
+    "jpeg_compressed_bytes_total": 161042607,
+    "output_bytes_total": 15434,
+    "data_reduction_ratio_vs_jpeg_stream": 10434.275430866917,
+    "data_reduction_ratio_vs_raw_sensor": 120917.45496954775,
+    "note": "jpeg_compressed figure is the realistic baseline (what a camera would actually stream); raw_uncompressed is the sensor-level figure, reported for transparency, not used as the headline claim.",
+    "frames_flagged_anomaly": 21,
+    "frames_with_injected_anomaly": 10,
+    "image_resolution": [
+      1920,
+      1080
+    ],
+    "model": "resnet50_imagenet_feature_distance",
+    "input_data": "synthetic (not MVTec AD or any licensed dataset)"
+  },
+  "per_frame": [
+    {
+      "frame_id": 0,
+      "injected_anomaly": false,
+      "score": 1.1975616216659546,
+      "flagged": false,
+      "latency_s": 0.006632965989410877
+    },
+    {
+      "frame_id": 1,
+      "injected_anomaly": false,
+      "score": 1.3352347612380981,
+      "flagged": false,
+      "latency_s": 0.006599087733775377
+    },
+    {
+      "frame_id": 2,
+      "injected_anomaly": false,
+      "score": 1.1994655132293701,
+      "flagged": false,
+      "latency_s": 0.006577749270945787
+    },
+    {
+      "frame_id": 3,
+      "injected_anomaly": false,
+      "score": 1.3084059953689575,
+      "flagged": false,
+      "latency_s": 0.006551104132086039
+    },
+    {
+      "frame_id": 4,
+      "injected_anomaly": false,
+      "score": 1.1439481973648071,
+      "flagged": false,
+      "latency_s": 0.006557951681315899
+    },
+    {
+      "frame_id": 5,
+      "injected_anomaly": false,
+      "score": 0.8802071809768677,
+      "flagged": false,
+      "latency_s": 0.006532477214932442
+    },
+    {
+      "frame_id": 6,
+      "injected_anomaly": false,
+      "score": 1.7109274864196777,
+      "flagged": false,
+      "latency_s": 0.006515522953122854
+    },
+    {
+      "frame_id": 7,
+      "injected_anomaly": false,
+      "score": 1.0949207544326782,
+      "flagged": false,
+      "latency_s": 0.0065129599533975124
+    },
+    {
+      "frame_id": 8,
+      "injected_anomaly": false,
+      "score": 1.1968580484390259,
+      "flagged": false,
+      "latency_s": 0.006500012706965208
+    },
+    {
+      "frame_id": 9,
+      "injected_anomaly": false,
+      "score": 1.1751762628555298,
+      "flagged": false,
+      "latency_s": 0.006525208242237568
+    },
+    {
+      "frame_id": 10,
+      "injected_anomaly": false,
+      "score": 1.0991894006729126,
+      "flagged": false,
+      "latency_s": 0.006498940754681826
+    },
+    {
+      "frame_id": 11,
+      "injected_anomaly": false,
+      "score": 0.9026554226875305,
+      "flagged": false,
+      "latency_s": 0.006494594272226095
+    },
+    {
+      "frame_id": 12,
+      "injected_anomaly": false,
+      "score": 0.8868727087974548,
+      "flagged": false,
+      "latency_s": 0.006483720149844885
+    },
+    {
+      "frame_id": 13,
+      "injected_anomaly": false,
+      "score": 1.1682839393615723,
+      "flagged": false,
+      "latency_s": 0.006511898245662451
+    },
+    {
+      "frame_id": 14,
+      "injected_anomaly": false,
+      "score": 1.43873131275177,
+      "flagged": false,
+      "latency_s": 0.006477420683950186
+    },
+    {
+      "frame_id": 15,
+      "injected_anomaly": false,
+      "score": 1.1594575643539429,
+      "flagged": false,
+      "latency_s": 0.006462972145527601
+    },
+    {
+      "frame_id": 16,
+      "injected_anomaly": false,
+      "score": 1.1493250131607056,
+      "flagged": false,
+      "latency_s": 0.0064574843272566795
+    },
+    {
+      "frame_id": 17,
+      "injected_anomaly": false,
+      "score": 1.1934598684310913,
+      "flagged": false,
+      "latency_s": 0.006447751075029373
+    },
+    {
+      "frame_id": 18,
+      "injected_anomaly": false,
+      "score": 1.771585464477539,
+      "flagged": false,
+      "latency_s": 0.006461258977651596
+    },
+    {
+      "frame_id": 19,
+      "injected_anomaly": false,
+      "score": 1.4911566972732544,
+      "flagged": false,
+      "latency_s": 0.006452446803450584
+    },
+    {
+      "frame_id": 20,
+      "injected_anomaly": false,
+      "score": 0.8954920172691345,
+      "flagged": false,
+      "latency_s": 0.006454278714954853
+    },
+    {
+      "frame_id": 21,
+      "injected_anomaly": false,
+      "score": 1.0763911008834839,
+      "flagged": false,
+      "latency_s": 0.006449562031775713
+    },
+    {
+      "frame_id": 22,
+      "injected_anomaly": false,
+      "score": 1.3738008737564087,
+      "flagged": false,
+      "latency_s": 0.00645653298124671
+    },
+    {
+      "frame_id": 23,
+      "injected_anomaly": false,
+      "score": 1.5048359632492065,
+      "flagged": false,
+      "latency_s": 0.006463551893830299
+    },
+    {
+      "frame_id": 24,
+      "injected_anomaly": false,
+      "score": 1.154688835144043,
+      "flagged": false,
+      "latency_s": 0.006461779121309519
+    },
+    {
+      "frame_id": 25,
+      "injected_anomaly": false,
+      "score": 1.5985188484191895,
+      "flagged": false,
+      "latency_s": 0.006455120164901018
+    },
+    {
+      "frame_id": 26,
+      "injected_anomaly": false,
+      "score": 1.4335806369781494,
+      "flagged": false,
+      "latency_s": 0.006470302119851112
+    },
+    {
+      "frame_id": 27,
+      "injected_anomaly": false,
+      "score": 1.4418795108795166,
+      "flagged": false,
+      "latency_s": 0.006472964771091938
+    },
+    {
+      "frame_id": 28,
+      "injected_anomaly": false,
+      "score": 0.9550305604934692,
+      "flagged": false,
+      "latency_s": 0.00821053795516491
+    },
+    {
+      "frame_id": 29,
+      "injected_anomaly": false,
+      "score": 1.0603420734405518,
+      "flagged": false,
+      "latency_s": 0.006474907975643873
+    },
+    {
+      "frame_id": 30,
+      "injected_anomaly": false,
+      "score": 1.1173890829086304,
+      "flagged": false,
+      "latency_s": 0.00647700997069478
+    },
+    {
+      "frame_id": 31,
+      "injected_anomaly": false,
+      "score": 1.048275113105774,
+      "flagged": false,
+      "latency_s": 0.006459235679358244
+    },
+    {
+      "frame_id": 32,
+      "injected_anomaly": false,
+      "score": 1.2902075052261353,
+      "flagged": false,
+      "latency_s": 0.006473716348409653
+    },
+    {
+      "frame_id": 33,
+      "injected_anomaly": false,
+      "score": 1.4406129121780396,
+      "flagged": false,
+      "latency_s": 0.0064681777730584145
+    },
+    {
+      "frame_id": 34,
+      "injected_anomaly": false,
+      "score": 1.5365594625473022,
+      "flagged": false,
+      "latency_s": 0.006477201357483864
+    },
+    {
+      "frame_id": 35,
+      "injected_anomaly": false,
+      "score": 1.3400944471359253,
+      "flagged": false,
+      "latency_s": 0.00647440692409873
+    },
+    {
+      "frame_id": 36,
+      "injected_anomaly": false,
+      "score": 1.1525306701660156,
+      "flagged": false,
+      "latency_s": 0.0064626410603523254
+    },
+    {
+      "frame_id": 37,
+      "injected_anomaly": false,
+      "score": 1.3109244108200073,
+      "flagged": false,
+      "latency_s": 0.006463763304054737
+    },
+    {
+      "frame_id": 38,
+      "injected_anomaly": false,
+      "score": 1.3124043941497803,
+      "flagged": false,
+      "latency_s": 0.006461208686232567
+    },
+    {
+      "frame_id": 39,
+      "injected_anomaly": false,
+      "score": 1.1152528524398804,
+      "flagged": false,
+      "latency_s": 0.006470411084592342
+    },
+    {
+      "frame_id": 40,
+      "injected_anomaly": false,
+      "score": 1.4034169912338257,
+      "flagged": false,
+      "latency_s": 0.006482478231191635
+    },
+    {
+      "frame_id": 41,
+      "injected_anomaly": false,
+      "score": 1.284328579902649,
+      "flagged": false,
+      "latency_s": 0.006450844928622246
+    },
+    {
+      "frame_id": 42,
+      "injected_anomaly": false,
+      "score": 1.1270315647125244,
+      "flagged": false,
+      "latency_s": 0.006473175249993801
+    },
+    {
+      "frame_id": 43,
+      "injected_anomaly": false,
+      "score": 1.0327378511428833,
+      "flagged": false,
+      "latency_s": 0.006460038013756275
+    },
+    {
+      "frame_id": 44,
+      "injected_anomaly": false,
+      "score": 1.0525966882705688,
+      "flagged": false,
+      "latency_s": 0.006461198907345533
+    },
+    {
+      "frame_id": 45,
+      "injected_anomaly": false,
+      "score": 1.1310985088348389,
+      "flagged": false,
+      "latency_s": 0.006450674030929804
+    },
+    {
+      "frame_id": 46,
+      "injected_anomaly": false,
+      "score": 1.4960429668426514,
+      "flagged": false,
+      "latency_s": 0.006452877074480057
+    },
+    {
+      "frame_id": 47,
+      "injected_anomaly": false,
+      "score": 0.958122968673706,
+      "flagged": false,
+      "latency_s": 0.00644635921344161
+    },
+    {
+      "frame_id": 48,
+      "injected_anomaly": false,
+      "score": 1.2951358556747437,
+      "flagged": false,
+      "latency_s": 0.006453577894717455
+    },
+    {
+      "frame_id": 49,
+      "injected_anomaly": false,
+      "score": 1.5514088869094849,
+      "flagged": false,
+      "latency_s": 0.006465194746851921
+    },
+    {
+      "frame_id": 50,
+      "injected_anomaly": false,
+      "score": 0.9818211793899536,
+      "flagged": false,
+      "latency_s": 0.006447579711675644
+    },
+    {
+      "frame_id": 51,
+      "injected_anomaly": false,
+      "score": 1.7388646602630615,
+      "flagged": false,
+      "latency_s": 0.006457632873207331
+    },
+    {
+      "frame_id": 52,
+      "injected_anomaly": false,
+      "score": 1.4260096549987793,
+      "flagged": false,
+      "latency_s": 0.006476188078522682
+    },
+    {
+      "frame_id": 53,
+      "injected_anomaly": false,
+      "score": 1.1469415426254272,
+      "flagged": false,
+      "latency_s": 0.006461197976022959
+    },
+    {
+      "frame_id": 54,
+      "injected_anomaly": false,
+      "score": 1.4991170167922974,
+      "flagged": false,
+      "latency_s": 0.006450403947383165
+    },
+    {
+      "frame_id": 55,
+      "injected_anomaly": false,
+      "score": 1.1102662086486816,
+      "flagged": false,
+      "latency_s": 0.0064511047676205635
+    },
+    {
+      "frame_id": 56,
+      "injected_anomaly": false,
+      "score": 1.944385290145874,
+      "flagged": true,
+      "latency_s": 0.0064754183404147625
+    },
+    {
+      "frame_id": 57,
+      "injected_anomaly": false,
+      "score": 1.6190296411514282,
+      "flagged": false,
+      "latency_s": 0.006464813835918903
+    },
+    {
+      "frame_id": 58,
+      "injected_anomaly": false,
+      "score": 1.2155404090881348,
+      "flagged": false,
+      "latency_s": 0.006474107038229704
+    },
+    {
+      "frame_id": 59,
+      "injected_anomaly": false,
+      "score": 1.2503924369812012,
+      "flagged": false,
+      "latency_s": 0.006459616124629974
+    },
+    {
+      "frame_id": 60,
+      "injected_anomaly": false,
+      "score": 1.3573578596115112,
+      "flagged": false,
+      "latency_s": 0.006469329819083214
+    },
+    {
+      "frame_id": 61,
+      "injected_anomaly": false,
+      "score": 1.142809510231018,
+      "flagged": false,
+      "latency_s": 0.006440861150622368
+    },
+    {
+      "frame_id": 62,
+      "injected_anomaly": false,
+      "score": 1.1760351657867432,
+      "flagged": false,
+      "latency_s": 0.0064590550027787685
+    },
+    {
+      "frame_id": 63,
+      "injected_anomaly": false,
+      "score": 1.597982406616211,
+      "flagged": false,
+      "latency_s": 0.006445346400141716
+    },
+    {
+      "frame_id": 64,
+      "injected_anomaly": false,
+      "score": 1.7375433444976807,
+      "flagged": false,
+      "latency_s": 0.006454109214246273
+    },
+    {
+      "frame_id": 65,
+      "injected_anomaly": false,
+      "score": 1.1206951141357422,
+      "flagged": false,
+      "latency_s": 0.006460128352046013
+    },
+    {
+      "frame_id": 66,
+      "injected_anomaly": false,
+      "score": 1.369213581085205,
+      "flagged": false,
+      "latency_s": 0.006461669225245714
+    },
+    {
+      "frame_id": 67,
+      "injected_anomaly": false,
+      "score": 1.3719464540481567,
+      "flagged": false,
+      "latency_s": 0.0064978390000760555
+    },
+    {
+      "frame_id": 68,
+      "injected_anomaly": false,
+      "score": 1.3318116664886475,
+      "flagged": false,
+      "latency_s": 0.0065111578442156315
+    },
+    {
+      "frame_id": 69,
+      "injected_anomaly": false,
+      "score": 1.6738319396972656,
+      "flagged": false,
+      "latency_s": 0.006476829759776592
+    },
+    {
+      "frame_id": 70,
+      "injected_anomaly": false,
+      "score": 1.4581537246704102,
+      "flagged": false,
+      "latency_s": 0.006520600989460945
+    },
+    {
+      "frame_id": 71,
+      "injected_anomaly": false,
+      "score": 1.0852303504943848,
+      "flagged": false,
+      "latency_s": 0.006482618395239115
+    },
+    {
+      "frame_id": 72,
+      "injected_anomaly": false,
+      "score": 1.184171199798584,
+      "flagged": false,
+      "latency_s": 0.006510166916996241
+    },
+    {
+      "frame_id": 73,
+      "injected_anomaly": false,
+      "score": 1.2039326429367065,
+      "flagged": false,
+      "latency_s": 0.0064942240715026855
+    },
+    {
+      "frame_id": 74,
+      "injected_anomaly": false,
+      "score": 1.5897822380065918,
+      "flagged": false,
+      "latency_s": 0.006467476952821016
+    },
+    {
+      "frame_id": 75,
+      "injected_anomaly": false,
+      "score": 1.3970932960510254,
+      "flagged": false,
+      "latency_s": 0.006463160738348961
+    },
+    {
+      "frame_id": 76,
+      "injected_anomaly": false,
+      "score": 2.06219482421875,
+      "flagged": true,
+      "latency_s": 0.006463782861828804
+    },
+    {
+      "frame_id": 77,
+      "injected_anomaly": false,
+      "score": 1.8182486295700073,
+      "flagged": false,
+      "latency_s": 0.006432699039578438
+    },
+    {
+      "frame_id": 78,
+      "injected_anomaly": false,
+      "score": 1.271584153175354,
+      "flagged": false,
+      "latency_s": 0.0064687891863286495
+    },
+    {
+      "frame_id": 79,
+      "injected_anomaly": false,
+      "score": 1.1059749126434326,
+      "flagged": false,
+      "latency_s": 0.006445706821978092
+    },
+    {
+      "frame_id": 80,
+      "injected_anomaly": false,
+      "score": 0.9189029335975647,
+      "flagged": false,
+      "latency_s": 0.00645552109926939
+    },
+    {
+      "frame_id": 81,
+      "injected_anomaly": false,
+      "score": 1.9647575616836548,
+      "flagged": true,
+      "latency_s": 0.006419461686164141
+    },
+    {
+      "frame_id": 82,
+      "injected_anomaly": false,
+      "score": 1.5980055332183838,
+      "flagged": false,
+      "latency_s": 0.006482577882707119
+    },
+    {
+      "frame_id": 83,
+      "injected_anomaly": false,
+      "score": 1.5582563877105713,
+      "flagged": false,
+      "latency_s": 0.006453447975218296
+    },
+    {
+      "frame_id": 84,
+      "injected_anomaly": false,
+      "score": 1.070807695388794,
+      "flagged": false,
+      "latency_s": 0.006455028895288706
+    },
+    {
+      "frame_id": 85,
+      "injected_anomaly": false,
+      "score": 1.276214361190796,
+      "flagged": false,
+      "latency_s": 0.00646195886656642
+    },
+    {
+      "frame_id": 86,
+      "injected_anomaly": false,
+      "score": 1.029051423072815,
+      "flagged": false,
+      "latency_s": 0.006452546920627356
+    },
+    {
+      "frame_id": 87,
+      "injected_anomaly": false,
+      "score": 1.323744297027588,
+      "flagged": false,
+      "latency_s": 0.006439588963985443
+    },
+    {
+      "frame_id": 88,
+      "injected_anomaly": false,
+      "score": 1.0271393060684204,
+      "flagged": false,
+      "latency_s": 0.006432820111513138
+    },
+    {
+      "frame_id": 89,
+      "injected_anomaly": false,
+      "score": 0.9964908361434937,
+      "flagged": false,
+      "latency_s": 0.006483067758381367
+    },
+    {
+      "frame_id": 90,
+      "injected_anomaly": false,
+      "score": 1.4420596361160278,
+      "flagged": false,
+      "latency_s": 0.006473936140537262
+    },
+    {
+      "frame_id": 91,
+      "injected_anomaly": false,
+      "score": 1.4030284881591797,
+      "flagged": false,
+      "latency_s": 0.006455041002482176
+    },
+    {
+      "frame_id": 92,
+      "injected_anomaly": false,
+      "score": 1.3180068731307983,
+      "flagged": false,
+      "latency_s": 0.006471183151006699
+    },
+    {
+      "frame_id": 93,
+      "injected_anomaly": false,
+      "score": 1.2249183654785156,
+      "flagged": false,
+      "latency_s": 0.006464032921940088
+    },
+    {
+      "frame_id": 94,
+      "injected_anomaly": false,
+      "score": 1.3862876892089844,
+      "flagged": false,
+      "latency_s": 0.0065122488886117935
+    },
+    {
+      "frame_id": 95,
+      "injected_anomaly": false,
+      "score": 1.2516257762908936,
+      "flagged": false,
+      "latency_s": 0.006434110924601555
+    },
+    {
+      "frame_id": 96,
+      "injected_anomaly": false,
+      "score": 1.1098740100860596,
+      "flagged": false,
+      "latency_s": 0.0064640408381819725
+    },
+    {
+      "frame_id": 97,
+      "injected_anomaly": false,
+      "score": 1.241340160369873,
+      "flagged": false,
+      "latency_s": 0.006440941244363785
+    },
+    {
+      "frame_id": 98,
+      "injected_anomaly": false,
+      "score": 1.882159948348999,
+      "flagged": true,
+      "latency_s": 0.006468219216912985
+    },
+    {
+      "frame_id": 99,
+      "injected_anomaly": false,
+      "score": 1.3963794708251953,
+      "flagged": false,
+      "latency_s": 0.006437245756387711
+    },
+    {
+      "frame_id": 100,
+      "injected_anomaly": false,
+      "score": 1.070992350578308,
+      "flagged": false,
+      "latency_s": 0.0064522866159677505
+    },
+    {
+      "frame_id": 101,
+      "injected_anomaly": true,
+      "score": 9.468631744384766,
+      "flagged": true,
+      "latency_s": 0.006449582986533642
+    },
+    {
+      "frame_id": 102,
+      "injected_anomaly": false,
+      "score": 1.1889325380325317,
+      "flagged": false,
+      "latency_s": 0.006470441818237305
+    },
+    {
+      "frame_id": 103,
+      "injected_anomaly": false,
+      "score": 1.4996073246002197,
+      "flagged": false,
+      "latency_s": 0.006462039891630411
+    },
+    {
+      "frame_id": 104,
+      "injected_anomaly": false,
+      "score": 1.391218900680542,
+      "flagged": false,
+      "latency_s": 0.006471212953329086
+    },
+    {
+      "frame_id": 105,
+      "injected_anomaly": false,
+      "score": 1.1933493614196777,
+      "flagged": false,
+      "latency_s": 0.006468256935477257
+    },
+    {
+      "frame_id": 106,
+      "injected_anomaly": false,
+      "score": 1.2838081121444702,
+      "flagged": false,
+      "latency_s": 0.006477562244981527
+    },
+    {
+      "frame_id": 107,
+      "injected_anomaly": false,
+      "score": 1.0049474239349365,
+      "flagged": false,
+      "latency_s": 0.006451043765991926
+    },
+    {
+      "frame_id": 108,
+      "injected_anomaly": false,
+      "score": 1.1845276355743408,
+      "flagged": false,
+      "latency_s": 0.0065167248249053955
+    },
+    {
+      "frame_id": 109,
+      "injected_anomaly": false,
+      "score": 1.0390853881835938,
+      "flagged": false,
+      "latency_s": 0.006461418233811855
+    },
+    {
+      "frame_id": 110,
+      "injected_anomaly": false,
+      "score": 1.3411352634429932,
+      "flagged": false,
+      "latency_s": 0.006448652129620314
+    },
+    {
+      "frame_id": 111,
+      "injected_anomaly": false,
+      "score": 1.4152683019638062,
+      "flagged": false,
+      "latency_s": 0.006463211961090565
+    },
+    {
+      "frame_id": 112,
+      "injected_anomaly": false,
+      "score": 0.8939357995986938,
+      "flagged": false,
+      "latency_s": 0.006476810202002525
+    },
+    {
+      "frame_id": 113,
+      "injected_anomaly": false,
+      "score": 0.988479733467102,
+      "flagged": false,
+      "latency_s": 0.006467998027801514
+    },
+    {
+      "frame_id": 114,
+      "injected_anomaly": false,
+      "score": 1.0475785732269287,
+      "flagged": false,
+      "latency_s": 0.006480636075139046
+    },
+    {
+      "frame_id": 115,
+      "injected_anomaly": false,
+      "score": 1.1881922483444214,
+      "flagged": false,
+      "latency_s": 0.0064422329887747765
+    },
+    {
+      "frame_id": 116,
+      "injected_anomaly": false,
+      "score": 1.9905463457107544,
+      "flagged": true,
+      "latency_s": 0.00647024204954505
+    },
+    {
+      "frame_id": 117,
+      "injected_anomaly": false,
+      "score": 1.141568899154663,
+      "flagged": false,
+      "latency_s": 0.006455850787460804
+    },
+    {
+      "frame_id": 118,
+      "injected_anomaly": false,
+      "score": 1.019971251487732,
+      "flagged": false,
+      "latency_s": 0.006445536855608225
+    },
+    {
+      "frame_id": 119,
+      "injected_anomaly": false,
+      "score": 1.342484474182129,
+      "flagged": false,
+      "latency_s": 0.006513410247862339
+    },
+    {
+      "frame_id": 120,
+      "injected_anomaly": false,
+      "score": 1.6499605178833008,
+      "flagged": false,
+      "latency_s": 0.006467788014560938
+    },
+    {
+      "frame_id": 121,
+      "injected_anomaly": false,
+      "score": 1.0722750425338745,
+      "flagged": false,
+      "latency_s": 0.006468499079346657
+    },
+    {
+      "frame_id": 122,
+      "injected_anomaly": false,
+      "score": 1.2111079692840576,
+      "flagged": false,
+      "latency_s": 0.006466866936534643
+    },
+    {
+      "frame_id": 123,
+      "injected_anomaly": false,
+      "score": 1.5265647172927856,
+      "flagged": false,
+      "latency_s": 0.0064558908343315125
+    },
+    {
+      "frame_id": 124,
+      "injected_anomaly": false,
+      "score": 1.374662160873413,
+      "flagged": false,
+      "latency_s": 0.006468529347330332
+    },
+    {
+      "frame_id": 125,
+      "injected_anomaly": false,
+      "score": 1.3773725032806396,
+      "flagged": false,
+      "latency_s": 0.006457183044403791
+    },
+    {
+      "frame_id": 126,
+      "injected_anomaly": false,
+      "score": 1.3318451642990112,
+      "flagged": false,
+      "latency_s": 0.006472053937613964
+    },
+    {
+      "frame_id": 127,
+      "injected_anomaly": false,
+      "score": 1.1281802654266357,
+      "flagged": false,
+      "latency_s": 0.00645054504275322
+    },
+    {
+      "frame_id": 128,
+      "injected_anomaly": false,
+      "score": 0.9233068823814392,
+      "flagged": false,
+      "latency_s": 0.006552024744451046
+    },
+    {
+      "frame_id": 129,
+      "injected_anomaly": false,
+      "score": 1.8915706872940063,
+      "flagged": true,
+      "latency_s": 0.006477349903434515
+    },
+    {
+      "frame_id": 130,
+      "injected_anomaly": false,
+      "score": 1.589135766029358,
+      "flagged": false,
+      "latency_s": 0.006486013066023588
+    },
+    {
+      "frame_id": 131,
+      "injected_anomaly": false,
+      "score": 1.2827012538909912,
+      "flagged": false,
+      "latency_s": 0.006469369865953922
+    },
+    {
+      "frame_id": 132,
+      "injected_anomaly": false,
+      "score": 0.9859914779663086,
+      "flagged": false,
+      "latency_s": 0.006477802060544491
+    },
+    {
+      "frame_id": 133,
+      "injected_anomaly": false,
+      "score": 1.6933976411819458,
+      "flagged": false,
+      "latency_s": 0.006460977252572775
+    },
+    {
+      "frame_id": 134,
+      "injected_anomaly": false,
+      "score": 1.1162935495376587,
+      "flagged": false,
+      "latency_s": 0.0064666359685361385
+    },
+    {
+      "frame_id": 135,
+      "injected_anomaly": false,
+      "score": 1.5941766500473022,
+      "flagged": false,
+      "latency_s": 0.0064589460380375385
+    },
+    {
+      "frame_id": 136,
+      "injected_anomaly": false,
+      "score": 1.4395828247070312,
+      "flagged": false,
+      "latency_s": 0.006452016066759825
+    },
+    {
+      "frame_id": 137,
+      "injected_anomaly": false,
+      "score": 1.1046746969223022,
+      "flagged": false,
+      "latency_s": 0.00645493995398283
+    },
+    {
+      "frame_id": 138,
+      "injected_anomaly": false,
+      "score": 0.8963081240653992,
+      "flagged": false,
+      "latency_s": 0.006451425142586231
+    },
+    {
+      "frame_id": 139,
+      "injected_anomaly": false,
+      "score": 1.1456761360168457,
+      "flagged": false,
+      "latency_s": 0.006449723616242409
+    },
+    {
+      "frame_id": 140,
+      "injected_anomaly": false,
+      "score": 1.4758589267730713,
+      "flagged": false,
+      "latency_s": 0.006472625304013491
+    },
+    {
+      "frame_id": 141,
+      "injected_anomaly": false,
+      "score": 1.172267198562622,
+      "flagged": false,
+      "latency_s": 0.006473025307059288
+    },
+    {
+      "frame_id": 142,
+      "injected_anomaly": false,
+      "score": 1.3609545230865479,
+      "flagged": false,
+      "latency_s": 0.006453727837651968
+    },
+    {
+      "frame_id": 143,
+      "injected_anomaly": false,
+      "score": 1.1795880794525146,
+      "flagged": false,
+      "latency_s": 0.006430064793676138
+    },
+    {
+      "frame_id": 144,
+      "injected_anomaly": false,
+      "score": 1.0934441089630127,
+      "flagged": false,
+      "latency_s": 0.006456412374973297
+    },
+    {
+      "frame_id": 145,
+      "injected_anomaly": false,
+      "score": 1.0028398036956787,
+      "flagged": false,
+      "latency_s": 0.006437746807932854
+    },
+    {
+      "frame_id": 146,
+      "injected_anomaly": false,
+      "score": 1.2991130352020264,
+      "flagged": false,
+      "latency_s": 0.006465023849159479
+    },
+    {
+      "frame_id": 147,
+      "injected_anomaly": false,
+      "score": 1.2971537113189697,
+      "flagged": false,
+      "latency_s": 0.006488836836069822
+    },
+    {
+      "frame_id": 148,
+      "injected_anomaly": false,
+      "score": 1.3415154218673706,
+      "flagged": false,
+      "latency_s": 0.006470441818237305
+    },
+    {
+      "frame_id": 149,
+      "injected_anomaly": false,
+      "score": 1.4146966934204102,
+      "flagged": false,
+      "latency_s": 0.006460047792643309
+    },
+    {
+      "frame_id": 150,
+      "injected_anomaly": false,
+      "score": 1.6935064792633057,
+      "flagged": false,
+      "latency_s": 0.006471774075180292
+    },
+    {
+      "frame_id": 151,
+      "injected_anomaly": false,
+      "score": 1.092252492904663,
+      "flagged": false,
+      "latency_s": 0.006456661969423294
+    },
+    {
+      "frame_id": 152,
+      "injected_anomaly": false,
+      "score": 1.4050544500350952,
+      "flagged": false,
+      "latency_s": 0.006456632167100906
+    },
+    {
+      "frame_id": 153,
+      "injected_anomaly": false,
+      "score": 1.2921274900436401,
+      "flagged": false,
+      "latency_s": 0.006443374324589968
+    },
+    {
+      "frame_id": 154,
+      "injected_anomaly": false,
+      "score": 2.0767571926116943,
+      "flagged": true,
+      "latency_s": 0.006465443875640631
+    },
+    {
+      "frame_id": 155,
+      "injected_anomaly": false,
+      "score": 1.0262970924377441,
+      "flagged": false,
+      "latency_s": 0.006440620869398117
+    },
+    {
+      "frame_id": 156,
+      "injected_anomaly": false,
+      "score": 1.2048466205596924,
+      "flagged": false,
+      "latency_s": 0.006477661430835724
+    },
+    {
+      "frame_id": 157,
+      "injected_anomaly": false,
+      "score": 1.080930233001709,
+      "flagged": false,
+      "latency_s": 0.006480925716459751
+    },
+    {
+      "frame_id": 158,
+      "injected_anomaly": false,
+      "score": 1.6039329767227173,
+      "flagged": false,
+      "latency_s": 0.006465473677963018
+    },
+    {
+      "frame_id": 159,
+      "injected_anomaly": false,
+      "score": 1.0003265142440796,
+      "flagged": false,
+      "latency_s": 0.006502705626189709
+    },
+    {
+      "frame_id": 160,
+      "injected_anomaly": false,
+      "score": 1.1588199138641357,
+      "flagged": false,
+      "latency_s": 0.006473936140537262
+    },
+    {
+      "frame_id": 161,
+      "injected_anomaly": false,
+      "score": 1.1973963975906372,
+      "flagged": false,
+      "latency_s": 0.006469119340181351
+    },
+    {
+      "frame_id": 162,
+      "injected_anomaly": true,
+      "score": 9.32890510559082,
+      "flagged": true,
+      "latency_s": 0.006473475135862827
+    },
+    {
+      "frame_id": 163,
+      "injected_anomaly": false,
+      "score": 1.1138603687286377,
+      "flagged": false,
+      "latency_s": 0.006442553363740444
+    },
+    {
+      "frame_id": 164,
+      "injected_anomaly": false,
+      "score": 1.3873822689056396,
+      "flagged": false,
+      "latency_s": 0.006441192235797644
+    },
+    {
+      "frame_id": 165,
+      "injected_anomaly": false,
+      "score": 1.2149081230163574,
+      "flagged": false,
+      "latency_s": 0.0064452155493199825
+    },
+    {
+      "frame_id": 166,
+      "injected_anomaly": false,
+      "score": 1.3037750720977783,
+      "flagged": false,
+      "latency_s": 0.0064529068768024445
+    },
+    {
+      "frame_id": 167,
+      "injected_anomaly": false,
+      "score": 1.102159023284912,
+      "flagged": false,
+      "latency_s": 0.006453157868236303
+    },
+    {
+      "frame_id": 168,
+      "injected_anomaly": false,
+      "score": 1.1385520696640015,
+      "flagged": false,
+      "latency_s": 0.0064633917063474655
+    },
+    {
+      "frame_id": 169,
+      "injected_anomaly": false,
+      "score": 1.205444574356079,
+      "flagged": false,
+      "latency_s": 0.006451745051890612
+    },
+    {
+      "frame_id": 170,
+      "injected_anomaly": false,
+      "score": 1.1141188144683838,
+      "flagged": false,
+      "latency_s": 0.006429685279726982
+    },
+    {
+      "frame_id": 171,
+      "injected_anomaly": false,
+      "score": 1.2779563665390015,
+      "flagged": false,
+      "latency_s": 0.0064429230988025665
+    },
+    {
+      "frame_id": 172,
+      "injected_anomaly": false,
+      "score": 1.155784010887146,
+      "flagged": false,
+      "latency_s": 0.006444246042519808
+    },
+    {
+      "frame_id": 173,
+      "injected_anomaly": false,
+      "score": 1.2766897678375244,
+      "flagged": false,
+      "latency_s": 0.0064322189427912235
+    },
+    {
+      "frame_id": 174,
+      "injected_anomaly": false,
+      "score": 1.2063069343566895,
+      "flagged": false,
+      "latency_s": 0.006456302013248205
+    },
+    {
+      "frame_id": 175,
+      "injected_anomaly": false,
+      "score": 1.360277533531189,
+      "flagged": false,
+      "latency_s": 0.006449283100664616
+    },
+    {
+      "frame_id": 176,
+      "injected_anomaly": false,
+      "score": 1.962103247642517,
+      "flagged": true,
+      "latency_s": 0.006464381702244282
+    },
+    {
+      "frame_id": 177,
+      "injected_anomaly": false,
+      "score": 0.9690582156181335,
+      "flagged": false,
+      "latency_s": 0.0064354632049798965
+    },
+    {
+      "frame_id": 178,
+      "injected_anomaly": false,
+      "score": 1.91555917263031,
+      "flagged": true,
+      "latency_s": 0.0064713433384895325
+    },
+    {
+      "frame_id": 179,
+      "injected_anomaly": false,
+      "score": 1.157920002937317,
+      "flagged": false,
+      "latency_s": 0.006448541767895222
+    },
+    {
+      "frame_id": 180,
+      "injected_anomaly": false,
+      "score": 1.1490325927734375,
+      "flagged": false,
+      "latency_s": 0.0064745270647108555
+    },
+    {
+      "frame_id": 181,
+      "injected_anomaly": true,
+      "score": 8.753372192382812,
+      "flagged": true,
+      "latency_s": 0.00645869504660368
+    },
+    {
+      "frame_id": 182,
+      "injected_anomaly": false,
+      "score": 1.1176667213439941,
+      "flagged": false,
+      "latency_s": 0.006476789712905884
+    },
+    {
+      "frame_id": 183,
+      "injected_anomaly": true,
+      "score": 9.106517791748047,
+      "flagged": true,
+      "latency_s": 0.006482819095253944
+    },
+    {
+      "frame_id": 184,
+      "injected_anomaly": false,
+      "score": 1.0295482873916626,
+      "flagged": false,
+      "latency_s": 0.006452227011322975
+    },
+    {
+      "frame_id": 185,
+      "injected_anomaly": false,
+      "score": 1.2334794998168945,
+      "flagged": false,
+      "latency_s": 0.006447851192206144
+    },
+    {
+      "frame_id": 186,
+      "injected_anomaly": false,
+      "score": 1.026687502861023,
+      "flagged": false,
+      "latency_s": 0.0064735449850559235
+    },
+    {
+      "frame_id": 187,
+      "injected_anomaly": false,
+      "score": 1.2087280750274658,
+      "flagged": false,
+      "latency_s": 0.006512479856610298
+    },
+    {
+      "frame_id": 188,
+      "injected_anomaly": false,
+      "score": 1.123378038406372,
+      "flagged": false,
+      "latency_s": 0.006510036066174507
+    },
+    {
+      "frame_id": 189,
+      "injected_anomaly": false,
+      "score": 1.1845333576202393,
+      "flagged": false,
+      "latency_s": 0.006463180761784315
+    },
+    {
+      "frame_id": 190,
+      "injected_anomaly": false,
+      "score": 1.158970832824707,
+      "flagged": false,
+      "latency_s": 0.006465014070272446
+    },
+    {
+      "frame_id": 191,
+      "injected_anomaly": false,
+      "score": 1.0862358808517456,
+      "flagged": false,
+      "latency_s": 0.00645409943535924
+    },
+    {
+      "frame_id": 192,
+      "injected_anomaly": false,
+      "score": 1.3678826093673706,
+      "flagged": false,
+      "latency_s": 0.006464682053774595
+    },
+    {
+      "frame_id": 193,
+      "injected_anomaly": true,
+      "score": 8.348428726196289,
+      "flagged": true,
+      "latency_s": 0.00645664194598794
+    },
+    {
+      "frame_id": 194,
+      "injected_anomaly": false,
+      "score": 1.3552947044372559,
+      "flagged": false,
+      "latency_s": 0.006476178765296936
+    },
+    {
+      "frame_id": 195,
+      "injected_anomaly": false,
+      "score": 1.3004482984542847,
+      "flagged": false,
+      "latency_s": 0.006459656171500683
+    },
+    {
+      "frame_id": 196,
+      "injected_anomaly": false,
+      "score": 1.5455763339996338,
+      "flagged": false,
+      "latency_s": 0.006457373034209013
+    },
+    {
+      "frame_id": 197,
+      "injected_anomaly": false,
+      "score": 1.269985318183899,
+      "flagged": false,
+      "latency_s": 0.006461148150265217
+    },
+    {
+      "frame_id": 198,
+      "injected_anomaly": false,
+      "score": 1.062364101409912,
+      "flagged": false,
+      "latency_s": 0.0064501226879656315
+    },
+    {
+      "frame_id": 199,
+      "injected_anomaly": true,
+      "score": 9.151494979858398,
+      "flagged": true,
+      "latency_s": 0.0064535681158304214
+    },
+    {
+      "frame_id": 200,
+      "injected_anomaly": false,
+      "score": 1.0728696584701538,
+      "flagged": false,
+      "latency_s": 0.00647744070738554
+    },
+    {
+      "frame_id": 201,
+      "injected_anomaly": false,
+      "score": 0.9547891020774841,
+      "flagged": false,
+      "latency_s": 0.006464602891355753
+    },
+    {
+      "frame_id": 202,
+      "injected_anomaly": false,
+      "score": 1.5226668119430542,
+      "flagged": false,
+      "latency_s": 0.006450172979384661
+    },
+    {
+      "frame_id": 203,
+      "injected_anomaly": false,
+      "score": 1.1446233987808228,
+      "flagged": false,
+      "latency_s": 0.006461778189986944
+    },
+    {
+      "frame_id": 204,
+      "injected_anomaly": false,
+      "score": 1.095672369003296,
+      "flagged": false,
+      "latency_s": 0.006465644109994173
+    },
+    {
+      "frame_id": 205,
+      "injected_anomaly": false,
+      "score": 1.033809781074524,
+      "flagged": false,
+      "latency_s": 0.006453667767345905
+    },
+    {
+      "frame_id": 206,
+      "injected_anomaly": false,
+      "score": 0.8980190753936768,
+      "flagged": false,
+      "latency_s": 0.006601482164114714
+    },
+    {
+      "frame_id": 207,
+      "injected_anomaly": false,
+      "score": 1.0855728387832642,
+      "flagged": false,
+      "latency_s": 0.006465865299105644
+    },
+    {
+      "frame_id": 208,
+      "injected_anomaly": false,
+      "score": 1.2807862758636475,
+      "flagged": false,
+      "latency_s": 0.006463262252509594
+    },
+    {
+      "frame_id": 209,
+      "injected_anomaly": false,
+      "score": 1.066460132598877,
+      "flagged": false,
+      "latency_s": 0.006508423015475273
+    },
+    {
+      "frame_id": 210,
+      "injected_anomaly": false,
+      "score": 1.3694384098052979,
+      "flagged": false,
+      "latency_s": 0.006472445093095303
+    },
+    {
+      "frame_id": 211,
+      "injected_anomaly": false,
+      "score": 1.2834124565124512,
+      "flagged": false,
+      "latency_s": 0.006459075957536697
+    },
+    {
+      "frame_id": 212,
+      "injected_anomaly": false,
+      "score": 1.0962119102478027,
+      "flagged": false,
+      "latency_s": 0.006468348205089569
+    },
+    {
+      "frame_id": 213,
+      "injected_anomaly": true,
+      "score": 7.98052978515625,
+      "flagged": true,
+      "latency_s": 0.006475849077105522
+    },
+    {
+      "frame_id": 214,
+      "injected_anomaly": false,
+      "score": 1.6001895666122437,
+      "flagged": false,
+      "latency_s": 0.0064637018367648125
+    },
+    {
+      "frame_id": 215,
+      "injected_anomaly": false,
+      "score": 1.2279925346374512,
+      "flagged": false,
+      "latency_s": 0.0064545199275016785
+    },
+    {
+      "frame_id": 216,
+      "injected_anomaly": false,
+      "score": 0.9907888174057007,
+      "flagged": false,
+      "latency_s": 0.006463462021201849
+    },
+    {
+      "frame_id": 217,
+      "injected_anomaly": false,
+      "score": 1.6253411769866943,
+      "flagged": false,
+      "latency_s": 0.006532486993819475
+    },
+    {
+      "frame_id": 218,
+      "injected_anomaly": false,
+      "score": 1.1324565410614014,
+      "flagged": false,
+      "latency_s": 0.006552463863044977
+    },
+    {
+      "frame_id": 219,
+      "injected_anomaly": false,
+      "score": 1.2547593116760254,
+      "flagged": false,
+      "latency_s": 0.006462231278419495
+    },
+    {
+      "frame_id": 220,
+      "injected_anomaly": false,
+      "score": 1.3696504831314087,
+      "flagged": false,
+      "latency_s": 0.006462229881435633
+    },
+    {
+      "frame_id": 221,
+      "injected_anomaly": false,
+      "score": 1.2560319900512695,
+      "flagged": false,
+      "latency_s": 0.00646798824891448
+    },
+    {
+      "frame_id": 222,
+      "injected_anomaly": false,
+      "score": 1.5323514938354492,
+      "flagged": false,
+      "latency_s": 0.006452146917581558
+    },
+    {
+      "frame_id": 223,
+      "injected_anomaly": false,
+      "score": 1.9138599634170532,
+      "flagged": true,
+      "latency_s": 0.006479694042354822
+    },
+    {
+      "frame_id": 224,
+      "injected_anomaly": false,
+      "score": 1.0983648300170898,
+      "flagged": false,
+      "latency_s": 0.006457904819399118
+    },
+    {
+      "frame_id": 225,
+      "injected_anomaly": false,
+      "score": 1.149030327796936,
+      "flagged": false,
+      "latency_s": 0.006508283782750368
+    },
+    {
+      "frame_id": 226,
+      "injected_anomaly": false,
+      "score": 1.2855896949768066,
+      "flagged": false,
+      "latency_s": 0.006471181754022837
+    },
+    {
+      "frame_id": 227,
+      "injected_anomaly": false,
+      "score": 1.1347997188568115,
+      "flagged": false,
+      "latency_s": 0.00646229088306427
+    },
+    {
+      "frame_id": 228,
+      "injected_anomaly": false,
+      "score": 1.17270028591156,
+      "flagged": false,
+      "latency_s": 0.006478312890976667
+    },
+    {
+      "frame_id": 229,
+      "injected_anomaly": false,
+      "score": 0.9998021125793457,
+      "flagged": false,
+      "latency_s": 0.006440320052206516
+    },
+    {
+      "frame_id": 230,
+      "injected_anomaly": false,
+      "score": 1.2051361799240112,
+      "flagged": false,
+      "latency_s": 0.006470601074397564
+    },
+    {
+      "frame_id": 231,
+      "injected_anomaly": false,
+      "score": 1.4244205951690674,
+      "flagged": false,
+      "latency_s": 0.006470451131463051
+    },
+    {
+      "frame_id": 232,
+      "injected_anomaly": false,
+      "score": 1.4015451669692993,
+      "flagged": false,
+      "latency_s": 0.006472243927419186
+    },
+    {
+      "frame_id": 233,
+      "injected_anomaly": false,
+      "score": 1.0113039016723633,
+      "flagged": false,
+      "latency_s": 0.00645841471850872
+    },
+    {
+      "frame_id": 234,
+      "injected_anomaly": false,
+      "score": 1.893418312072754,
+      "flagged": true,
+      "latency_s": 0.006448810920119286
+    },
+    {
+      "frame_id": 235,
+      "injected_anomaly": false,
+      "score": 1.0671788454055786,
+      "flagged": false,
+      "latency_s": 0.00646563433110714
+    },
+    {
+      "frame_id": 236,
+      "injected_anomaly": false,
+      "score": 1.150019645690918,
+      "flagged": false,
+      "latency_s": 0.006522003095597029
+    },
+    {
+      "frame_id": 237,
+      "injected_anomaly": false,
+      "score": 1.3242138624191284,
+      "flagged": false,
+      "latency_s": 0.006473155692219734
+    },
+    {
+      "frame_id": 238,
+      "injected_anomaly": false,
+      "score": 1.1672425270080566,
+      "flagged": false,
+      "latency_s": 0.006470341235399246
+    },
+    {
+      "frame_id": 239,
+      "injected_anomaly": true,
+      "score": 9.181875228881836,
+      "flagged": true,
+      "latency_s": 0.006467987783253193
+    },
+    {
+      "frame_id": 240,
+      "injected_anomaly": false,
+      "score": 1.292948842048645,
+      "flagged": false,
+      "latency_s": 0.006459604948759079
+    },
+    {
+      "frame_id": 241,
+      "injected_anomaly": false,
+      "score": 0.8919098377227783,
+      "flagged": false,
+      "latency_s": 0.0064569320529699326
+    },
+    {
+      "frame_id": 242,
+      "injected_anomaly": false,
+      "score": 1.3208457231521606,
+      "flagged": false,
+      "latency_s": 0.00646266108378768
+    },
+    {
+      "frame_id": 243,
+      "injected_anomaly": false,
+      "score": 1.2429862022399902,
+      "flagged": false,
+      "latency_s": 0.006440130062401295
+    },
+    {
+      "frame_id": 244,
+      "injected_anomaly": true,
+      "score": 6.75564432144165,
+      "flagged": true,
+      "latency_s": 0.006457293871790171
+    },
+    {
+      "frame_id": 245,
+      "injected_anomaly": false,
+      "score": 1.5084291696548462,
+      "flagged": false,
+      "latency_s": 0.0064605181105434895
+    },
+    {
+      "frame_id": 246,
+      "injected_anomaly": false,
+      "score": 1.0851936340332031,
+      "flagged": false,
+      "latency_s": 0.006461769342422485
+    },
+    {
+      "frame_id": 247,
+      "injected_anomaly": false,
+      "score": 1.4868018627166748,
+      "flagged": false,
+      "latency_s": 0.006473404821008444
+    },
+    {
+      "frame_id": 248,
+      "injected_anomaly": false,
+      "score": 1.7754534482955933,
+      "flagged": false,
+      "latency_s": 0.0064789531752467155
+    },
+    {
+      "frame_id": 249,
+      "injected_anomaly": false,
+      "score": 1.3757314682006836,
+      "flagged": false,
+      "latency_s": 0.0064358338713645935
+    },
+    {
+      "frame_id": 250,
+      "injected_anomaly": false,
+      "score": 1.7066940069198608,
+      "flagged": false,
+      "latency_s": 0.006471512373536825
+    },
+    {
+      "frame_id": 251,
+      "injected_anomaly": false,
+      "score": 1.2345201969146729,
+      "flagged": false,
+      "latency_s": 0.006458556279540062
+    },
+    {
+      "frame_id": 252,
+      "injected_anomaly": false,
+      "score": 1.1387743949890137,
+      "flagged": false,
+      "latency_s": 0.006460488308221102
+    },
+    {
+      "frame_id": 253,
+      "injected_anomaly": false,
+      "score": 1.1973545551300049,
+      "flagged": false,
+      "latency_s": 0.006458515301346779
+    },
+    {
+      "frame_id": 254,
+      "injected_anomaly": false,
+      "score": 1.3550152778625488,
+      "flagged": false,
+      "latency_s": 0.0064630513079464436
+    },
+    {
+      "frame_id": 255,
+      "injected_anomaly": false,
+      "score": 0.9190515279769897,
+      "flagged": false,
+      "latency_s": 0.006462519988417625
+    },
+    {
+      "frame_id": 256,
+      "injected_anomaly": false,
+      "score": 1.122600793838501,
+      "flagged": false,
+      "latency_s": 0.006472695153206587
+    },
+    {
+      "frame_id": 257,
+      "injected_anomaly": false,
+      "score": 1.4463046789169312,
+      "flagged": false,
+      "latency_s": 0.006461638957262039
+    },
+    {
+      "frame_id": 258,
+      "injected_anomaly": false,
+      "score": 0.9325666427612305,
+      "flagged": false,
+      "latency_s": 0.006470883265137672
+    },
+    {
+      "frame_id": 259,
+      "injected_anomaly": false,
+      "score": 1.0810391902923584,
+      "flagged": false,
+      "latency_s": 0.006470241118222475
+    },
+    {
+      "frame_id": 260,
+      "injected_anomaly": false,
+      "score": 1.1851847171783447,
+      "flagged": false,
+      "latency_s": 0.006478573195636272
+    },
+    {
+      "frame_id": 261,
+      "injected_anomaly": false,
+      "score": 1.715543508529663,
+      "flagged": false,
+      "latency_s": 0.006469409912824631
+    },
+    {
+      "frame_id": 262,
+      "injected_anomaly": false,
+      "score": 1.7461955547332764,
+      "flagged": false,
+      "latency_s": 0.006450023967772722
+    },
+    {
+      "frame_id": 263,
+      "injected_anomaly": false,
+      "score": 1.3042360544204712,
+      "flagged": false,
+      "latency_s": 0.006451313849538565
+    },
+    {
+      "frame_id": 264,
+      "injected_anomaly": false,
+      "score": 1.528189778327942,
+      "flagged": false,
+      "latency_s": 0.0064714220352470875
+    },
+    {
+      "frame_id": 265,
+      "injected_anomaly": false,
+      "score": 1.1557338237762451,
+      "flagged": false,
+      "latency_s": 0.006466005928814411
+    },
+    {
+      "frame_id": 266,
+      "injected_anomaly": false,
+      "score": 1.3191355466842651,
+      "flagged": false,
+      "latency_s": 0.0064699407666921616
+    },
+    {
+      "frame_id": 267,
+      "injected_anomaly": false,
+      "score": 1.7657277584075928,
+      "flagged": false,
+      "latency_s": 0.006503687240183353
+    },
+    {
+      "frame_id": 268,
+      "injected_anomaly": false,
+      "score": 1.0909903049468994,
+      "flagged": false,
+      "latency_s": 0.0064691402949392796
+    },
+    {
+      "frame_id": 269,
+      "injected_anomaly": false,
+      "score": 1.2690068483352661,
+      "flagged": false,
+      "latency_s": 0.006456152070313692
+    },
+    {
+      "frame_id": 270,
+      "injected_anomaly": false,
+      "score": 0.8794482946395874,
+      "flagged": false,
+      "latency_s": 0.006459876894950867
+    },
+    {
+      "frame_id": 271,
+      "injected_anomaly": false,
+      "score": 1.0074913501739502,
+      "flagged": false,
+      "latency_s": 0.006475068163126707
+    },
+    {
+      "frame_id": 272,
+      "injected_anomaly": false,
+      "score": 1.0829344987869263,
+      "flagged": false,
+      "latency_s": 0.006462049670517445
+    },
+    {
+      "frame_id": 273,
+      "injected_anomaly": false,
+      "score": 1.5840357542037964,
+      "flagged": false,
+      "latency_s": 0.006463712081313133
+    },
+    {
+      "frame_id": 274,
+      "injected_anomaly": false,
+      "score": 1.1281228065490723,
+      "flagged": false,
+      "latency_s": 0.006466174963861704
+    },
+    {
+      "frame_id": 275,
+      "injected_anomaly": false,
+      "score": 1.4821773767471313,
+      "flagged": false,
+      "latency_s": 0.006480576004832983
+    },
+    {
+      "frame_id": 276,
+      "injected_anomaly": false,
+      "score": 1.135339617729187,
+      "flagged": false,
+      "latency_s": 0.0064926110208034515
+    },
+    {
+      "frame_id": 277,
+      "injected_anomaly": false,
+      "score": 1.2563563585281372,
+      "flagged": false,
+      "latency_s": 0.006506090983748436
+    },
+    {
+      "frame_id": 278,
+      "injected_anomaly": false,
+      "score": 0.9724567532539368,
+      "flagged": false,
+      "latency_s": 0.006466727238148451
+    },
+    {
+      "frame_id": 279,
+      "injected_anomaly": false,
+      "score": 1.0458033084869385,
+      "flagged": false,
+      "latency_s": 0.006472243927419186
+    },
+    {
+      "frame_id": 280,
+      "injected_anomaly": false,
+      "score": 1.2240803241729736,
+      "flagged": false,
+      "latency_s": 0.006448750849813223
+    },
+    {
+      "frame_id": 281,
+      "injected_anomaly": false,
+      "score": 0.9987002611160278,
+      "flagged": false,
+      "latency_s": 0.006474136840552092
+    },
+    {
+      "frame_id": 282,
+      "injected_anomaly": false,
+      "score": 1.8198436498641968,
+      "flagged": false,
+      "latency_s": 0.006465884856879711
+    },
+    {
+      "frame_id": 283,
+      "injected_anomaly": false,
+      "score": 1.3478119373321533,
+      "flagged": false,
+      "latency_s": 0.006469870917499065
+    },
+    {
+      "frame_id": 284,
+      "injected_anomaly": false,
+      "score": 1.435109257698059,
+      "flagged": false,
+      "latency_s": 0.006461119279265404
+    },
+    {
+      "frame_id": 285,
+      "injected_anomaly": false,
+      "score": 1.132822871208191,
+      "flagged": false,
+      "latency_s": 0.006465916056185961
+    },
+    {
+      "frame_id": 286,
+      "injected_anomaly": false,
+      "score": 1.043784499168396,
+      "flagged": false,
+      "latency_s": 0.006466055288910866
+    },
+    {
+      "frame_id": 287,
+      "injected_anomaly": false,
+      "score": 1.2129637002944946,
+      "flagged": false,
+      "latency_s": 0.006494694855064154
+    },
+    {
+      "frame_id": 288,
+      "injected_anomaly": false,
+      "score": 1.0825072526931763,
+      "flagged": false,
+      "latency_s": 0.006465414073318243
+    },
+    {
+      "frame_id": 289,
+      "injected_anomaly": false,
+      "score": 1.3345102071762085,
+      "flagged": false,
+      "latency_s": 0.006460648030042648
+    },
+    {
+      "frame_id": 290,
+      "injected_anomaly": false,
+      "score": 1.0972974300384521,
+      "flagged": false,
+      "latency_s": 0.006463132333010435
+    },
+    {
+      "frame_id": 291,
+      "injected_anomaly": false,
+      "score": 1.4787553548812866,
+      "flagged": false,
+      "latency_s": 0.0064512440003454685
+    },
+    {
+      "frame_id": 292,
+      "injected_anomaly": false,
+      "score": 1.1252397298812866,
+      "flagged": false,
+      "latency_s": 0.006458775606006384
+    },
+    {
+      "frame_id": 293,
+      "injected_anomaly": false,
+      "score": 1.5647035837173462,
+      "flagged": false,
+      "latency_s": 0.006459156051278114
+    },
+    {
+      "frame_id": 294,
+      "injected_anomaly": false,
+      "score": 1.6311105489730835,
+      "flagged": false,
+      "latency_s": 0.006467707920819521
+    },
+    {
+      "frame_id": 295,
+      "injected_anomaly": false,
+      "score": 1.179900884628296,
+      "flagged": false,
+      "latency_s": 0.006448011379688978
+    },
+    {
+      "frame_id": 296,
+      "injected_anomaly": false,
+      "score": 1.1122335195541382,
+      "flagged": false,
+      "latency_s": 0.006679228041321039
+    },
+    {
+      "frame_id": 297,
+      "injected_anomaly": true,
+      "score": 10.064631462097168,
+      "flagged": true,
+      "latency_s": 0.0064947050996124744
+    },
+    {
+      "frame_id": 298,
+      "injected_anomaly": false,
+      "score": 1.196255087852478,
+      "flagged": false,
+      "latency_s": 0.006475198082625866
+    },
+    {
+      "frame_id": 299,
+      "injected_anomaly": false,
+      "score": 1.2138811349868774,
+      "flagged": false,
+      "latency_s": 0.006469861138612032
+    }
+  ]
+}

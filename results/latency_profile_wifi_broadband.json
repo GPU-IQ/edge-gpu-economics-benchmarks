@@ -1,0 +1,714 @@
+{
+  "summary": {
+    "num_requests": 100,
+    "url": "http://127.0.0.1:8765",
+    "p50_rtt_ms": 105.2585,
+    "p95_rtt_ms": 128.8827,
+    "p99_rtt_ms": 162.49309000000042,
+    "p50_network_overhead_ms": 89.3675,
+    "p95_network_overhead_ms": 113.20245,
+    "note": "network_overhead is RTT minus server-reported processing time, not a true one-way upload/download split (that needs clock-synced client/server, not set up here). RTT includes whatever transport the --url path actually uses -- record that path explicitly alongside these numbers, since an SSH tunnel adds protocol overhead a raw HTTP deployment would not have."
+  },
+  "per_request": [
+    {
+      "request_id": 0,
+      "rtt_ms": 241.306,
+      "server_processing_ms": 18.052,
+      "estimated_network_overhead_ms": 223.254,
+      "payload_bytes": 536977
+    },
+    {
+      "request_id": 1,
+      "rtt_ms": 119.635,
+      "server_processing_ms": 14.006,
+      "estimated_network_overhead_ms": 105.629,
+      "payload_bytes": 536891
+    },
+    {
+      "request_id": 2,
+      "rtt_ms": 124.636,
+      "server_processing_ms": 13.993,
+      "estimated_network_overhead_ms": 110.643,
+      "payload_bytes": 537022
+    },
+    {
+      "request_id": 3,
+      "rtt_ms": 117.845,
+      "server_processing_ms": 14.058,
+      "estimated_network_overhead_ms": 103.787,
+      "payload_bytes": 536160
+    },
+    {
+      "request_id": 4,
+      "rtt_ms": 116.192,
+      "server_processing_ms": 13.795,
+      "estimated_network_overhead_ms": 102.397,
+      "payload_bytes": 536788
+    },
+    {
+      "request_id": 5,
+      "rtt_ms": 120.73,
+      "server_processing_ms": 13.585,
+      "estimated_network_overhead_ms": 107.145,
+      "payload_bytes": 536754
+    },
+    {
+      "request_id": 6,
+      "rtt_ms": 118.782,
+      "server_processing_ms": 13.498,
+      "estimated_network_overhead_ms": 105.284,
+      "payload_bytes": 536671
+    },
+    {
+      "request_id": 7,
+      "rtt_ms": 127.944,
+      "server_processing_ms": 13.384,
+      "estimated_network_overhead_ms": 114.56,
+      "payload_bytes": 537081
+    },
+    {
+      "request_id": 8,
+      "rtt_ms": 139.234,
+      "server_processing_ms": 13.422,
+      "estimated_network_overhead_ms": 125.812,
+      "payload_bytes": 536635
+    },
+    {
+      "request_id": 9,
+      "rtt_ms": 122.256,
+      "server_processing_ms": 13.396,
+      "estimated_network_overhead_ms": 108.86,
+      "payload_bytes": 536852
+    },
+    {
+      "request_id": 10,
+      "rtt_ms": 120.627,
+      "server_processing_ms": 13.484,
+      "estimated_network_overhead_ms": 107.143,
+      "payload_bytes": 536978
+    },
+    {
+      "request_id": 11,
+      "rtt_ms": 119.354,
+      "server_processing_ms": 13.54,
+      "estimated_network_overhead_ms": 105.814,
+      "payload_bytes": 536634
+    },
+    {
+      "request_id": 12,
+      "rtt_ms": 124.684,
+      "server_processing_ms": 14.009,
+      "estimated_network_overhead_ms": 110.675,
+      "payload_bytes": 536922
+    },
+    {
+      "request_id": 13,
+      "rtt_ms": 134.946,
+      "server_processing_ms": 13.932,
+      "estimated_network_overhead_ms": 121.014,
+      "payload_bytes": 537052
+    },
+    {
+      "request_id": 14,
+      "rtt_ms": 128.821,
+      "server_processing_ms": 47.754,
+      "estimated_network_overhead_ms": 81.067,
+      "payload_bytes": 537294
+    },
+    {
+      "request_id": 15,
+      "rtt_ms": 121.164,
+      "server_processing_ms": 47.622,
+      "estimated_network_overhead_ms": 73.542,
+      "payload_bytes": 536857
+    },
+    {
+      "request_id": 16,
+      "rtt_ms": 126.02,
+      "server_processing_ms": 42.611,
+      "estimated_network_overhead_ms": 83.409,
+      "payload_bytes": 536923
+    },
+    {
+      "request_id": 17,
+      "rtt_ms": 119.61,
+      "server_processing_ms": 14.011,
+      "estimated_network_overhead_ms": 105.599,
+      "payload_bytes": 536852
+    },
+    {
+      "request_id": 18,
+      "rtt_ms": 120.378,
+      "server_processing_ms": 13.827,
+      "estimated_network_overhead_ms": 106.551,
+      "payload_bytes": 536611
+    },
+    {
+      "request_id": 19,
+      "rtt_ms": 120.237,
+      "server_processing_ms": 13.429,
+      "estimated_network_overhead_ms": 106.808,
+      "payload_bytes": 536731
+    },
+    {
+      "request_id": 20,
+      "rtt_ms": 122.62,
+      "server_processing_ms": 13.291,
+      "estimated_network_overhead_ms": 109.329,
+      "payload_bytes": 536842
+    },
+    {
+      "request_id": 21,
+      "rtt_ms": 120.881,
+      "server_processing_ms": 14.566,
+      "estimated_network_overhead_ms": 106.315,
+      "payload_bytes": 536914
+    },
+    {
+      "request_id": 22,
+      "rtt_ms": 122.323,
+      "server_processing_ms": 14.115,
+      "estimated_network_overhead_ms": 108.208,
+      "payload_bytes": 536626
+    },
+    {
+      "request_id": 23,
+      "rtt_ms": 120.333,
+      "server_processing_ms": 19.197,
+      "estimated_network_overhead_ms": 101.136,
+      "payload_bytes": 537137
+    },
+    {
+      "request_id": 24,
+      "rtt_ms": 125.747,
+      "server_processing_ms": 43.666,
+      "estimated_network_overhead_ms": 82.081,
+      "payload_bytes": 536836
+    },
+    {
+      "request_id": 25,
+      "rtt_ms": 125.041,
+      "server_processing_ms": 14.006,
+      "estimated_network_overhead_ms": 111.035,
+      "payload_bytes": 536825
+    },
+    {
+      "request_id": 26,
+      "rtt_ms": 120.183,
+      "server_processing_ms": 13.982,
+      "estimated_network_overhead_ms": 106.201,
+      "payload_bytes": 537033
+    },
+    {
+      "request_id": 27,
+      "rtt_ms": 115.922,
+      "server_processing_ms": 13.988,
+      "estimated_network_overhead_ms": 101.934,
+      "payload_bytes": 536839
+    },
+    {
+      "request_id": 28,
+      "rtt_ms": 120.841,
+      "server_processing_ms": 15.256,
+      "estimated_network_overhead_ms": 105.585,
+      "payload_bytes": 537101
+    },
+    {
+      "request_id": 29,
+      "rtt_ms": 130.055,
+      "server_processing_ms": 14.162,
+      "estimated_network_overhead_ms": 115.893,
+      "payload_bytes": 536602
+    },
+    {
+      "request_id": 30,
+      "rtt_ms": 125.551,
+      "server_processing_ms": 14.008,
+      "estimated_network_overhead_ms": 111.543,
+      "payload_bytes": 537025
+    },
+    {
+      "request_id": 31,
+      "rtt_ms": 126.475,
+      "server_processing_ms": 14.264,
+      "estimated_network_overhead_ms": 112.211,
+      "payload_bytes": 536960
+    },
+    {
+      "request_id": 32,
+      "rtt_ms": 119.187,
+      "server_processing_ms": 14.066,
+      "estimated_network_overhead_ms": 105.121,
+      "payload_bytes": 536440
+    },
+    {
+      "request_id": 33,
+      "rtt_ms": 121.456,
+      "server_processing_ms": 13.991,
+      "estimated_network_overhead_ms": 107.465,
+      "payload_bytes": 536468
+    },
+    {
+      "request_id": 34,
+      "rtt_ms": 100.424,
+      "server_processing_ms": 14.35,
+      "estimated_network_overhead_ms": 86.074,
+      "payload_bytes": 537311
+    },
+    {
+      "request_id": 35,
+      "rtt_ms": 97.942,
+      "server_processing_ms": 14.111,
+      "estimated_network_overhead_ms": 83.831,
+      "payload_bytes": 536900
+    },
+    {
+      "request_id": 36,
+      "rtt_ms": 97.645,
+      "server_processing_ms": 14.585,
+      "estimated_network_overhead_ms": 83.06,
+      "payload_bytes": 536799
+    },
+    {
+      "request_id": 37,
+      "rtt_ms": 94.592,
+      "server_processing_ms": 14.339,
+      "estimated_network_overhead_ms": 80.253,
+      "payload_bytes": 536999
+    },
+    {
+      "request_id": 38,
+      "rtt_ms": 102.134,
+      "server_processing_ms": 15.296,
+      "estimated_network_overhead_ms": 86.838,
+      "payload_bytes": 536884
+    },
+    {
+      "request_id": 39,
+      "rtt_ms": 98.291,
+      "server_processing_ms": 15.161,
+      "estimated_network_overhead_ms": 83.13,
+      "payload_bytes": 536317
+    },
+    {
+      "request_id": 40,
+      "rtt_ms": 98.829,
+      "server_processing_ms": 14.289,
+      "estimated_network_overhead_ms": 84.54,
+      "payload_bytes": 536767
+    },
+    {
+      "request_id": 41,
+      "rtt_ms": 98.19,
+      "server_processing_ms": 14.145,
+      "estimated_network_overhead_ms": 84.045,
+      "payload_bytes": 537115
+    },
+    {
+      "request_id": 42,
+      "rtt_ms": 96.153,
+      "server_processing_ms": 14.013,
+      "estimated_network_overhead_ms": 82.14,
+      "payload_bytes": 536678
+    },
+    {
+      "request_id": 43,
+      "rtt_ms": 99.383,
+      "server_processing_ms": 14.12,
+      "estimated_network_overhead_ms": 85.263,
+      "payload_bytes": 536862
+    },
+    {
+      "request_id": 44,
+      "rtt_ms": 98.463,
+      "server_processing_ms": 14.508,
+      "estimated_network_overhead_ms": 83.955,
+      "payload_bytes": 536470
+    },
+    {
+      "request_id": 45,
+      "rtt_ms": 99.856,
+      "server_processing_ms": 14.815,
+      "estimated_network_overhead_ms": 85.041,
+      "payload_bytes": 536697
+    },
+    {
+      "request_id": 46,
+      "rtt_ms": 96.72,
+      "server_processing_ms": 14.599,
+      "estimated_network_overhead_ms": 82.121,
+      "payload_bytes": 536592
+    },
+    {
+      "request_id": 47,
+      "rtt_ms": 103.671,
+      "server_processing_ms": 14.59,
+      "estimated_network_overhead_ms": 89.081,
+      "payload_bytes": 536962
+    },
+    {
+      "request_id": 48,
+      "rtt_ms": 92.31,
+      "server_processing_ms": 14.111,
+      "estimated_network_overhead_ms": 78.199,
+      "payload_bytes": 536611
+    },
+    {
+      "request_id": 49,
+      "rtt_ms": 111.35,
+      "server_processing_ms": 14.377,
+      "estimated_network_overhead_ms": 96.973,
+      "payload_bytes": 536976
+    },
+    {
+      "request_id": 50,
+      "rtt_ms": 93.304,
+      "server_processing_ms": 14.287,
+      "estimated_network_overhead_ms": 79.017,
+      "payload_bytes": 537146
+    },
+    {
+      "request_id": 51,
+      "rtt_ms": 95.342,
+      "server_processing_ms": 14.86,
+      "estimated_network_overhead_ms": 80.482,
+      "payload_bytes": 536689
+    },
+    {
+      "request_id": 52,
+      "rtt_ms": 99.972,
+      "server_processing_ms": 14.767,
+      "estimated_network_overhead_ms": 85.205,
+      "payload_bytes": 536449
+    },
+    {
+      "request_id": 53,
+      "rtt_ms": 99.189,
+      "server_processing_ms": 14.241,
+      "estimated_network_overhead_ms": 84.948,
+      "payload_bytes": 536889
+    },
+    {
+      "request_id": 54,
+      "rtt_ms": 117.592,
+      "server_processing_ms": 14.002,
+      "estimated_network_overhead_ms": 103.59,
+      "payload_bytes": 537023
+    },
+    {
+      "request_id": 55,
+      "rtt_ms": 99.142,
+      "server_processing_ms": 14.178,
+      "estimated_network_overhead_ms": 84.964,
+      "payload_bytes": 536979
+    },
+    {
+      "request_id": 56,
+      "rtt_ms": 105.214,
+      "server_processing_ms": 14.09,
+      "estimated_network_overhead_ms": 91.124,
+      "payload_bytes": 536323
+    },
+    {
+      "request_id": 57,
+      "rtt_ms": 98.051,
+      "server_processing_ms": 17.445,
+      "estimated_network_overhead_ms": 80.606,
+      "payload_bytes": 537039
+    },
+    {
+      "request_id": 58,
+      "rtt_ms": 104.389,
+      "server_processing_ms": 14.703,
+      "estimated_network_overhead_ms": 89.686,
+      "payload_bytes": 537000
+    },
+    {
+      "request_id": 59,
+      "rtt_ms": 102.554,
+      "server_processing_ms": 13.884,
+      "estimated_network_overhead_ms": 88.67,
+      "payload_bytes": 537377
+    },
+    {
+      "request_id": 60,
+      "rtt_ms": 103.185,
+      "server_processing_ms": 13.795,
+      "estimated_network_overhead_ms": 89.39,
+      "payload_bytes": 536773
+    },
+    {
+      "request_id": 61,
+      "rtt_ms": 100.833,
+      "server_processing_ms": 13.79,
+      "estimated_network_overhead_ms": 87.043,
+      "payload_bytes": 536521
+    },
+    {
+      "request_id": 62,
+      "rtt_ms": 105.459,
+      "server_processing_ms": 13.857,
+      "estimated_network_overhead_ms": 91.602,
+      "payload_bytes": 536745
+    },
+    {
+      "request_id": 63,
+      "rtt_ms": 110.45,
+      "server_processing_ms": 13.83,
+      "estimated_network_overhead_ms": 96.62,
+      "payload_bytes": 536405
+    },
+    {
+      "request_id": 64,
+      "rtt_ms": 107.481,
+      "server_processing_ms": 14.004,
+      "estimated_network_overhead_ms": 93.477,
+      "payload_bytes": 536468
+    },
+    {
+      "request_id": 65,
+      "rtt_ms": 100.522,
+      "server_processing_ms": 13.873,
+      "estimated_network_overhead_ms": 86.649,
+      "payload_bytes": 536587
+    },
+    {
+      "request_id": 66,
+      "rtt_ms": 97.778,
+      "server_processing_ms": 13.802,
+      "estimated_network_overhead_ms": 83.976,
+      "payload_bytes": 537039
+    },
+    {
+      "request_id": 67,
+      "rtt_ms": 100.544,
+      "server_processing_ms": 13.797,
+      "estimated_network_overhead_ms": 86.747,
+      "payload_bytes": 537045
+    },
+    {
+      "request_id": 68,
+      "rtt_ms": 97.675,
+      "server_processing_ms": 13.779,
+      "estimated_network_overhead_ms": 83.896,
+      "payload_bytes": 536981
+    },
+    {
+      "request_id": 69,
+      "rtt_ms": 98.944,
+      "server_processing_ms": 13.859,
+      "estimated_network_overhead_ms": 85.085,
+      "payload_bytes": 536833
+    },
+    {
+      "request_id": 70,
+      "rtt_ms": 99.324,
+      "server_processing_ms": 14.228,
+      "estimated_network_overhead_ms": 85.096,
+      "payload_bytes": 537084
+    },
+    {
+      "request_id": 71,
+      "rtt_ms": 97.984,
+      "server_processing_ms": 14.161,
+      "estimated_network_overhead_ms": 83.823,
+      "payload_bytes": 537663
+    },
+    {
+      "request_id": 72,
+      "rtt_ms": 103.77,
+      "server_processing_ms": 14.125,
+      "estimated_network_overhead_ms": 89.645,
+      "payload_bytes": 536696
+    },
+    {
+      "request_id": 73,
+      "rtt_ms": 97.04,
+      "server_processing_ms": 16.848,
+      "estimated_network_overhead_ms": 80.192,
+      "payload_bytes": 536566
+    },
+    {
+      "request_id": 74,
+      "rtt_ms": 103.66,
+      "server_processing_ms": 14.315,
+      "estimated_network_overhead_ms": 89.345,
+      "payload_bytes": 536969
+    },
+    {
+      "request_id": 75,
+      "rtt_ms": 107.171,
+      "server_processing_ms": 13.938,
+      "estimated_network_overhead_ms": 93.233,
+      "payload_bytes": 536644
+    },
+    {
+      "request_id": 76,
+      "rtt_ms": 107.326,
+      "server_processing_ms": 13.859,
+      "estimated_network_overhead_ms": 93.467,
+      "payload_bytes": 537118
+    },
+    {
+      "request_id": 77,
+      "rtt_ms": 99.334,
+      "server_processing_ms": 13.845,
+      "estimated_network_overhead_ms": 85.489,
+      "payload_bytes": 536974
+    },
+    {
+      "request_id": 78,
+      "rtt_ms": 103.957,
+      "server_processing_ms": 13.785,
+      "estimated_network_overhead_ms": 90.172,
+      "payload_bytes": 536819
+    },
+    {
+      "request_id": 79,
+      "rtt_ms": 98.915,
+      "server_processing_ms": 13.846,
+      "estimated_network_overhead_ms": 85.069,
+      "payload_bytes": 537118
+    },
+    {
+      "request_id": 80,
+      "rtt_ms": 110.007,
+      "server_processing_ms": 13.806,
+      "estimated_network_overhead_ms": 96.201,
+      "payload_bytes": 536765
+    },
+    {
+      "request_id": 81,
+      "rtt_ms": 101.561,
+      "server_processing_ms": 13.776,
+      "estimated_network_overhead_ms": 87.785,
+      "payload_bytes": 536484
+    },
+    {
+      "request_id": 82,
+      "rtt_ms": 110.394,
+      "server_processing_ms": 13.807,
+      "estimated_network_overhead_ms": 96.587,
+      "payload_bytes": 537222
+    },
+    {
+      "request_id": 83,
+      "rtt_ms": 95.467,
+      "server_processing_ms": 15.264,
+      "estimated_network_overhead_ms": 80.203,
+      "payload_bytes": 536572
+    },
+    {
+      "request_id": 84,
+      "rtt_ms": 107.322,
+      "server_processing_ms": 14.401,
+      "estimated_network_overhead_ms": 92.921,
+      "payload_bytes": 536830
+    },
+    {
+      "request_id": 85,
+      "rtt_ms": 97.276,
+      "server_processing_ms": 14.513,
+      "estimated_network_overhead_ms": 82.763,
+      "payload_bytes": 536903
+    },
+    {
+      "request_id": 86,
+      "rtt_ms": 107.755,
+      "server_processing_ms": 47.784,
+      "estimated_network_overhead_ms": 59.971,
+      "payload_bytes": 536878
+    },
+    {
+      "request_id": 87,
+      "rtt_ms": 99.371,
+      "server_processing_ms": 14.348,
+      "estimated_network_overhead_ms": 85.023,
+      "payload_bytes": 537133
+    },
+    {
+      "request_id": 88,
+      "rtt_ms": 97.421,
+      "server_processing_ms": 13.912,
+      "estimated_network_overhead_ms": 83.509,
+      "payload_bytes": 536710
+    },
+    {
+      "request_id": 89,
+      "rtt_ms": 99.652,
+      "server_processing_ms": 14.098,
+      "estimated_network_overhead_ms": 85.554,
+      "payload_bytes": 536848
+    },
+    {
+      "request_id": 90,
+      "rtt_ms": 161.697,
+      "server_processing_ms": 48.566,
+      "estimated_network_overhead_ms": 113.131,
+      "payload_bytes": 536809
+    },
+    {
+      "request_id": 91,
+      "rtt_ms": 98.606,
+      "server_processing_ms": 16.285,
+      "estimated_network_overhead_ms": 82.321,
+      "payload_bytes": 537004
+    },
+    {
+      "request_id": 92,
+      "rtt_ms": 110.909,
+      "server_processing_ms": 14.478,
+      "estimated_network_overhead_ms": 96.431,
+      "payload_bytes": 537053
+    },
+    {
+      "request_id": 93,
+      "rtt_ms": 98.123,
+      "server_processing_ms": 14.103,
+      "estimated_network_overhead_ms": 84.02,
+      "payload_bytes": 536333
+    },
+    {
+      "request_id": 94,
+      "rtt_ms": 99.371,
+      "server_processing_ms": 14.046,
+      "estimated_network_overhead_ms": 85.325,
+      "payload_bytes": 536833
+    },
+    {
+      "request_id": 95,
+      "rtt_ms": 100.399,
+      "server_processing_ms": 14.518,
+      "estimated_network_overhead_ms": 85.881,
+      "payload_bytes": 536618
+    },
+    {
+      "request_id": 96,
+      "rtt_ms": 112.295,
+      "server_processing_ms": 15.9,
+      "estimated_network_overhead_ms": 96.395,
+      "payload_bytes": 536393
+    },
+    {
+      "request_id": 97,
+      "rtt_ms": 98.631,
+      "server_processing_ms": 14.511,
+      "estimated_network_overhead_ms": 84.12,
+      "payload_bytes": 536374
+    },
+    {
+      "request_id": 98,
+      "rtt_ms": 105.66,
+      "server_processing_ms": 14.243,
+      "estimated_network_overhead_ms": 91.417,
+      "payload_bytes": 536779
+    },
+    {
+      "request_id": 99,
+      "rtt_ms": 105.303,
+      "server_processing_ms": 14.081,
+      "estimated_network_overhead_ms": 91.222,
+      "payload_bytes": 536304
+    }
+  ]
+}

@@ -92,8 +92,14 @@ tiers = [
         "rtt_ms_p50": 105.26,
         "note": (
             "This is the figure originally published as 'one-way latency "
-            "profiler, WiFi/broadband only' RTT. It is NOT primarily a "
-            "network-distance measurement: comparing it to the "
+            "profiler, WiFi/broadband only' RTT -- that label itself was "
+            "wrong on top of the SSH artifact: a direct check (Windows "
+            "`Get-NetAdapter`) on 2026-12-11 found the researcher's "
+            "machine was on wired Ethernet (Realtek 2.5GbE) the entire "
+            "time, not WiFi. Every measurement in this file is wired "
+            "broadband; WiFi has never actually been tested, only "
+            "assumed to be covered by the label. It is NOT primarily a "
+            "network-distance measurement either: comparing it to the "
             "no-tunnel measurement on the same physical path above "
             "(18-28ms) shows the SSH local-port-forward itself added "
             "roughly 60-80ms of per-request protocol overhead -- channel "
@@ -103,21 +109,65 @@ tiers = [
         ),
     },
     {
-        "tier": "modeled_dedicated_telco_mec_backhaul",
+        "tier": "modeled_dedicated_wired_edge_backhaul",
         "distance_km": "a few miles (typical MEC siting, not this project's specific endpoints)",
         "method": "MODELED, NOT MEASURED -- shown with its reasoning, not asserted as fact",
         "rtt_ms_estimate": "~2-5",
         "note": (
-            "No real dedicated (non-consumer-ISP) backhaul link was "
-            "available to test directly -- a genuine gap, not papered "
-            "over. This estimate is: physics floor for a few-mile "
-            "straight-line distance (sub-0.1ms) plus a small fixed "
-            "margin for switching/routing equipment on a short, "
-            "low-hop-count dedicated path (unlike the many-hop, "
-            "congestion-prone public-internet/consumer-ISP route "
-            "measured above). The reasoning is shown so it can be "
+            "Applies ONLY to a WIRED dedicated path -- e.g. the MaiaEdge "
+            "PBC 124-C / PBC 2000 scenario this project is about to test "
+            "with real hardware. No real dedicated (non-consumer-ISP) "
+            "wired backhaul link was available to test directly as of "
+            "2026-12-11 -- a genuine gap, not papered over. This estimate "
+            "is: physics floor for a few-mile straight-line distance "
+            "(sub-0.1ms) plus a small fixed margin for switching/routing "
+            "equipment on a short, low-hop-count dedicated path (unlike "
+            "the many-hop, congestion-prone public-internet/consumer-ISP "
+            "route measured above). The reasoning is shown so it can be "
             "challenged or replaced with a real measurement once one is "
             "available -- it is an engineering estimate, not a finding."
+        ),
+    },
+    {
+        "tier": "real_published_private_5g_radio_access_edge",
+        "distance_km": "a few miles (typical cell-to-MEC siting)",
+        "method": (
+            "CITED from third-party published measurements, not measured "
+            "by this project -- see sources in note. Corrects an earlier "
+            "version of this file's reasoning, which wrongly modeled this "
+            "tier as a wired physics-floor problem."
+        ),
+        "rtt_ms_range": [11.36, 20.4],
+        "rtt_ms_max_observed": 33.1,
+        "note": (
+            "This is the tier most telco-MEC pitches actually mean: a "
+            "device reaches a nearby edge site over 5G RADIO, not wired "
+            "fiber. Radio access has its own latency floor independent of "
+            "distance -- scheduling intervals, TTI boundaries, HARQ "
+            "retransmission -- so 'physics floor + small margin' (the "
+            "wired-path reasoning used in the tier above) does NOT apply "
+            "here, and using it would have understated this tier. Real "
+            "published figures: Helmut-Schmidt University, Hamburg (Jul "
+            "2024, REAL FIELD TRIAL, private 5G standalone network, "
+            "industrial PLC use case, 20-hour test) measured 20.4ms "
+            "average RTT; Toshiba Europe, Bristol (2024, LAB test, "
+            "confirmed O-RAN 5G SA) measured 11.36ms average RTT / 33.1ms "
+            "max. Notably, the real field-trial figure (20.4ms) is "
+            "comparable to or worse than this project's own measured "
+            "same-metro WIRED consumer-ISP RTT (18-28ms) -- a genuinely "
+            "dedicated, private 5G link does not obviously beat ordinary "
+            "wired broadband at the same distance. The real latency case "
+            "for telco edge is 'short-haul beats long-haul to a distant "
+            "cloud region' (see the cross-country tier below, 81-103ms), "
+            "not 'dedicated radio access beats wired at the same "
+            "distance.' Separately, Song et al. 2025 (London, public "
+            "commercial 4G/5G) measured 37-150ms and explicitly reported "
+            "failing latency targets for autonomous-driving/AR-VR use "
+            "cases, and Khan et al. 2025 (year-long, 8 cities) found 5G "
+            "beat LTE in only 3 of 8 cities -- 5G does not consistently "
+            "beat LTE on latency at all. These are cited, not verified "
+            "by re-running the original studies; treat as "
+            "third-party-reported, not this project's own measurement."
         ),
     },
     {

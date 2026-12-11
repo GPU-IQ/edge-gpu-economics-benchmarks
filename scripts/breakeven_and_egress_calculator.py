@@ -12,23 +12,35 @@ ResNet50 feature-distance anomaly scorer):
   - single-stream throughput: 154.13 req/s
   - data-reduction ratio vs. realistic JPEG-compressed camera stream: 10,434x
 
-Pricing inputs (researched 2026-12-11, sources noted inline; NOT a single
-authoritative price -- cloud GPU and hardware pricing is genuinely volatile
-right now, see docs/README.md):
-  - AWS H100 on-demand: most-corroborated figure ~$6.88/GPU-hr (p5.48xlarge
-    $55.04/hr / 8 GPUs); other sources ranged $3.93-$12.30/GPU-hr depending
-    on region/date/whether post-discount. Used here: $6.88, with the full
+Pricing inputs (researched 2026-12-11, VERIFIED AGAINST PRIMARY SOURCES
+2026-12-11 after an audit found several of these had no checkable
+citation anywhere in this repo -- cloud GPU and hardware pricing is
+genuinely volatile right now, see docs/README.md):
+  - AWS H100 on-demand: ~$6.88/GPU-hr (p5.48xlarge $55.04/hr / 8 GPUs).
+    NOT independently confirmed on AWS's own on-demand pricing page
+    directly (aws.amazon.com/ec2/pricing/on-demand/ renders its rate
+    table client-side, not in static HTML) -- corroborated instead by
+    multiple third-party trackers (doit.com, instances.vantage.sh), all
+    agreeing on $55.04/hr for this instance/region as of 2026-12-11.
+    Other sources ranged $3.93-$12.30/GPU-hr depending on
+    region/date/whether post-discount. Used here: $6.88, with the full
     range carried through as a sensitivity band, not discarded.
-  - AWS H100 Capacity Block (reserved/prepaid): ~$5.97/GPU-hr.
-  - AWS internet egress: $0.09/GB for the first 10TB/month (the
-    most-corroborated tier across independent sources); first 100GB/month
-    free.
+  - AWS H100 Capacity Block (reserved/prepaid): $5.970/GPU-hr for
+    p5.48xlarge in US East (N. Virginia) -- CONFIRMED by direct fetch of
+    AWS's own page, aws.amazon.com/ec2/capacityblocks/pricing, 2026-12-11
+    ($47.757/instance-hr / 8 GPUs = $5.970/GPU-hr exactly).
+  - AWS internet egress: $0.09/GB -- CONFIRMED by direct fetch of AWS's
+    own page, aws.amazon.com/vpc/pricing/, 2026-12-11 (quoted directly in
+    AWS's own NAT Gateway pricing example: "the Data Transfer Out to
+    Internet rate set at $0.09 per GB"); first 100GB/month free.
   - AWS cross-region data transfer: ~$0.02/GB, used ONLY in the hybrid
     scenario below (two different AWS regions, not two clouds). This is a
     distinct line item from internet egress, and most published cloud TCO
     comparisons quietly omit it -- see the "Enterprise cloud egress
     discount reality" research report (2026-12-11) and docs/README.md for
-    why it's included here explicitly rather than left out.
+    why it's included here explicitly rather than left out. NOT
+    independently re-confirmed by direct fetch in this audit pass --
+    carried over from the earlier research report.
   - No enterprise egress discount is applied anywhere in this script. That
     same research report found no credible, named source disclosing an
     actual negotiated commercial-enterprise egress discount percentage --
@@ -38,10 +50,16 @@ right now, see docs/README.md):
   - RTX PRO 6000 Blackwell GPU hardware cost: the SERVER edition (what's
     actually racked for this kind of workload) has no confirmed public
     price as of this research pass. Using the WORKSTATION edition's
-    confirmed NVIDIA Marketplace price ($13,250, up from an $8,565 launch
-    price less than a year earlier -- a 55% increase) as a conservative
-    proxy. This likely UNDERSTATES the real server-edition cost, which
-    typically carries a premium -- flagged, not hidden.
+    NVIDIA Marketplace price ($13,250, per Tom's Hardware, up from an
+    $8,565 launch price less than a year earlier -- a 55% increase) as a
+    conservative proxy. **Flagging a real uncertainty found during this
+    audit, not resolved**: a direct fetch of NVIDIA's own marketplace
+    page did not load (timeout), and other 2026 reporting suggests
+    NVIDIA may have raised this further to ~$16,000 since the $13,250
+    figure was recorded -- not independently confirmed either way. If
+    true, $13,250 UNDERSTATES current hardware cost on top of already
+    being a workstation-not-server proxy; this should be re-checked
+    before being relied on for a live pitch number.
 
 Power draw, CORRECTED 2026-12-11: this previously used 450W, described
 as "mid-point of this project's own nvidia-smi readings." That
@@ -78,7 +96,7 @@ AWS_CROSS_REGION_USD_PER_GB = 0.02  # used only in the hybrid-DR scenario
 GPU_HARDWARE_COST_USD = 13250.0  # workstation-edition proxy, see module docstring
 GPU_DEPRECIATION_YEARS = 4
 GPU_SUSTAINED_POWER_W = 105  # REAL measured peak during active single-stream compute, 2026-12-11 (see module docstring correction)
-ELECTRICITY_USD_PER_KWH = 0.14  # US industrial average, EIA, approximate
+ELECTRICITY_USD_PER_KWH = 0.0952  # CORRECTED 2026-12-11: CONFIRMED by direct fetch of EIA's own table (epm_table_grapher.php?t=epmt_5_6_a), U.S. total industrial average, September 2026 (preliminary) = 9.52 cents/kWh. Previously used $0.14/kWh, labeled "US industrial average, EIA, approximate" with no citation and no check against EIA's actual published figure -- a ~47% overstatement versus the real, current, government-published number.
 PUE_OVERHEAD_FACTOR = 1.3  # cooling/facility overhead multiplier, typical enterprise (not hyperscaler-grade)
 
 

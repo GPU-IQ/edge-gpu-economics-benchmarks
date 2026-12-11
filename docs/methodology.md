@@ -55,13 +55,19 @@ utilization %.
 **Edge cost model (deliberately narrow — GPU only):**
 - Hardware: $13,250, amortized over 4 years. This is the NVIDIA
   Marketplace price for the RTX PRO 6000 Blackwell **Workstation**
-  Edition (up from an $8,565 launch price less than a year earlier -- a
+  Edition, per [Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time)
+  (up from an $8,565 launch price less than a year earlier -- a
   55% increase), used as a proxy because the **Server** Edition (the
   part actually racked for this kind of workload) has no confirmed
   public price as of this research pass (NVIDIA's own page only offers
   a notify-me signup). This likely **understates** real edge hardware
   cost, since server-class parts typically carry a premium over
-  workstation parts -- flagged, not hidden.
+  workstation parts -- flagged, not hidden. **Unresolved uncertainty
+  found 2026-12-11:** a direct fetch of NVIDIA's own marketplace page
+  timed out, and some 2026 reporting suggests NVIDIA may have raised
+  this further to ~$16,000 since $13,250 was recorded -- not
+  independently confirmed either way. If true, this proxy understates
+  current cost even more.
 - Power: **105W, a real measured peak, corrected 2026-12-11** (previously
   450W, described as "mid-point of this project's own nvidia-smi
   readings" -- that description was false; no such readings existed
@@ -76,10 +82,16 @@ utilization %.
   workload (larger batches, higher concurrency, video codec stages)
   would plausibly draw meaningfully more, and that ceiling has not been
   measured.), at a 1.3x facility/cooling overhead multiplier (typical
-  enterprise, not hyperscaler-grade efficiency), at $0.14/kWh
-  (approximate US industrial average).
-- Result: **$0.397/GPU-hour** all-in (previously reported as
-  $0.46/GPU-hour under the uncorrected 450W assumption).
+  enterprise, not hyperscaler-grade efficiency), at **$0.0952/kWh,
+  corrected 2026-12-11** (previously $0.14/kWh, labeled "approximate US
+  industrial average" with no citation anywhere -- a ~47% overstatement.
+  CONFIRMED by direct fetch of [EIA's own table](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a),
+  U.S. total industrial average, September 2026 preliminary = 9.52
+  cents/kWh).
+- Result: **$0.391/GPU-hour** all-in (previously $0.46/GPU-hour under
+  the uncorrected 450W assumption, then $0.397/GPU-hour after the power
+  correction alone, now $0.391/GPU-hour after the electricity-rate
+  correction too).
 
 **Why this correction is reported even though it makes edge look
 *more* favorable, not less:** every other correction in this project so
@@ -94,23 +106,32 @@ credibility rests on catching errors regardless of which direction
 they point.
 
 **Cloud cost model:**
-- AWS H100 on-demand: $6.88/GPU-hour (most-corroborated figure across
-  several pricing-aggregator sources as of 2026-12-11, derived from
-  p5.48xlarge at $55.04/hr / 8 GPUs). Sources disagreed sharply --
-  figures found ranged from $3.93 to $12.30/GPU-hour depending on
-  region, date, and whether a figure predated AWS's June 2025 P5 price
-  cut. The full range is carried through as a sensitivity band, not
-  discarded in favor of a single falsely precise number.
-- AWS H100 Capacity Block (reserved/prepaid): $5.97/GPU-hour, but
-  requires a multi-year commitment with no cancellation -- itself one of
-  the hyperscaler shortcomings the earlier research pass found, so the
-  lower price is not reported without that caveat.
+- AWS H100 on-demand: $6.88/GPU-hour, derived from p5.48xlarge at
+  $55.04/hr / 8 GPUs. **Not independently confirmed on AWS's own
+  pricing page** (aws.amazon.com/ec2/pricing/on-demand/ renders its
+  rate table client-side, not in static HTML a fetch tool can read) --
+  corroborated instead by multiple independent third-party trackers
+  ([doit.com](https://www.doit.com/compute/spot/us-east-1/p5.48xlarge),
+  [instances.vantage.sh](https://instances.vantage.sh/aws/ec2/p5.48xlarge)),
+  all agreeing on $55.04/hr as of 2026-12-11. Other sources ranged
+  $3.93-$12.30/GPU-hour depending on region, date, and whether a figure
+  predated AWS's June 2025 P5 price cut. The full range is carried
+  through as a sensitivity band, not discarded in favor of a single
+  falsely precise number.
+- AWS H100 Capacity Block (reserved/prepaid): **$5.970/GPU-hour,
+  CONFIRMED** by direct fetch of AWS's own page,
+  [aws.amazon.com/ec2/capacityblocks/pricing](https://aws.amazon.com/ec2/capacityblocks/pricing),
+  2026-12-11 ($47.757/instance-hour / 8 GPUs = $5.970/GPU-hour exactly,
+  for p5.48xlarge in US East, N. Virginia). Requires a multi-year
+  commitment with no cancellation -- itself one of the hyperscaler
+  shortcomings the earlier research pass found, so the lower price is
+  not reported without that caveat.
 
-**Result: crossover utilization ≈ 5.8%** (range 3.2-10.1% across the
-on-demand price disagreement; ≈6.7% against reserved pricing) --
-updated from the earlier ≈6.7% figure now that the power-draw
-correction above is applied. Above that sustained utilization, owning
-beats renting.
+**Result: crossover utilization ≈ 5.7%** (range 3.2-10.0% across the
+on-demand price disagreement; ≈6.6% against reserved pricing) --
+updated from ≈6.7% (power-draw correction alone) now that the
+electricity-rate correction above is also applied. Above that
+sustained utilization, owning beats renting.
 
 **Important limitation, stated directly rather than left implicit:**
 this ~6% crossover is far lower than the 22-80% range found in the
@@ -126,12 +147,14 @@ is not mistaken for one in a pitch conversation.
 
 ## Benchmark #5: data-reduction / egress-savings
 
-Uses the measured per-frame byte counts above, plus AWS's
-most-corroborated internet-egress pricing ($0.09/GB for the first
-10TB/month, first 100GB/month free -- corroborated across multiple
-independent pricing sources as of 2026-12-11), to compute the dollar
-cost of streaming full JPEG-compressed video to the cloud vs. filtering
-locally and sending only the tiny output record.
+Uses the measured per-frame byte counts above, plus AWS's internet-egress
+pricing ($0.09/GB for the first 10TB/month, first 100GB/month free --
+**CONFIRMED by direct fetch of AWS's own page,
+[aws.amazon.com/vpc/pricing/](https://aws.amazon.com/vpc/pricing/),
+2026-12-11**, quoted directly in AWS's own NAT Gateway pricing example:
+"the Data Transfer Out to Internet rate set at $0.09 per GB"), to
+compute the dollar cost of streaming full JPEG-compressed video to the
+cloud vs. filtering locally and sending only the tiny output record.
 
 **No enterprise discount is applied to the $0.09/GB rate anywhere in
 this benchmark.** A follow-up deep-research pass ("Enterprise cloud

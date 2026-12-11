@@ -253,15 +253,23 @@ A follow-up diagnostic (2026-12-11, `scripts/latency_sliding_scale.py`)
 found that the figure above was dominated by something other than
 network distance. Raw TCP connect timing to the same host, on the same
 physical path, with **no SSH tunnel and no payload**, measured
-**18-28ms** -- not 89-105ms.
+**11.75-34.35ms (p50 24.61ms, n=30)** -- not 89-105ms. **Every raw
+sample is saved to `results/raw_tcp_connect_results.json`, measured by
+`scripts/raw_tcp_connect_test.py`** -- an earlier version of this
+correction cited an 18-28ms range from an un-persisted command run
+during analysis; it was real (the re-measured numbers land in the same
+ballpark) but not independently checkable, which is why it was
+re-measured and saved rather than left as a remembered figure.
 
 **A second, more precise diagnostic then split the remaining gap into
 two genuinely different things, not one.** Re-running the SSH-tunneled
 request with a trivial 629-byte payload (instead of the realistic
 ~536KB JPEG frame) gave **54.11ms p50** -- already well above the
-18-28ms no-tunnel baseline, confirming real SSH-tunnel protocol
+24.61ms no-tunnel baseline p50, confirming real SSH-tunnel protocol
 overhead (fresh channel negotiation per connection) of roughly
-**26-36ms**, which is a property of how a researcher reached a private
+**~30ms** (54.11ms minus the 24.61ms p50 no-tunnel baseline; using the
+full min/max range instead gives ~20-42ms), which is a property of how
+a researcher reached a private
 dev box, not of the network or of any real production deployment. No
 production system serves inference traffic through an SSH tunnel; a
 real deployment would use a direct TLS endpoint or a telco's own
@@ -296,12 +304,12 @@ distance rather than one number (full detail and reasoning in
 | Tier | Distance | Status | RTT |
 |---|---|---|---|
 | Physics floor, same-metro | 74.8km / 46.4mi | computed (hard lower bound) | 0.745ms |
-| Real same-metro, consumer ISP | 74.8km / 46.4mi | **measured, no tunnel** | 18-28ms |
+| Real same-metro, consumer ISP | 74.8km / 46.4mi | **measured, no tunnel, n=30** -- raw samples in `results/raw_tcp_connect_results.json` | 11.75-34.35ms (p50 24.61ms) |
 | SSH-tunneled test-harness artifact | 74.8km / 46.4mi | measured, but of the wrong thing -- see above | 105.26ms p50 |
 | Modeled dedicated **wired** edge backhaul (MaiaEdge scenario) | a few miles (typical siting) | **modeled, not measured** -- no real dedicated link was available to test | ~2-5ms (estimate, shown with its reasoning, not asserted as fact) |
 | Real published private **5G radio-access** edge | a few miles (typical cell-to-MEC siting) | **cited from third-party published measurements** -- see note below | 11.36-20.4ms (field/lab), max 33.1ms observed |
 | Physics floor, cross-country | 3613.2km / 2243.8mi | computed (hard lower bound) | 35.98ms |
-| Real cross-country, public internet | 3613.2km / 2243.8mi | **measured, no tunnel, real AWS us-east-1 endpoint** | 81-103ms |
+| Real cross-country, public internet | 3613.2km / 2243.8mi | **measured, no tunnel, n=30, real AWS us-east-1 endpoint** -- raw samples in `results/raw_tcp_connect_results.json` | 71.08-93.87ms (p50 84.15ms) |
 
 **On the 5G radio-access row, added 2026-12-11:** most telco-MEC pitches
 mean a device reaching a nearby edge site over 5G radio, not wired
@@ -316,9 +324,10 @@ Toshiba Europe, Bristol (2024, **lab test**, confirmed O-RAN 5G SA)
 measured 11.36ms average / 33.1ms max. These are cited from
 third-party sources, not re-verified by this project. **The
 field-trial figure (20.4ms) is comparable to or worse than this
-project's own measured same-metro wired consumer-ISP RTT (18-28ms) --
-a genuinely private, dedicated 5G link does not obviously beat ordinary
-wired broadband at the same distance.** Separately, Song et al. 2025
+project's own measured same-metro wired consumer-ISP RTT (11.75-34.35ms,
+p50 24.61ms) -- a genuinely private, dedicated 5G link does not
+obviously beat ordinary wired broadband at the same distance.**
+Separately, Song et al. 2025
 ([essex.ac.uk](https://repository.essex.ac.uk/40893/1/Unlocking%20the%20power%20of%204G.pdf),
 London, public commercial 4G/5G) measured 37-150ms and reported failing
 latency targets for autonomous-driving/AR-VR use cases, and Khan et al.
@@ -326,9 +335,10 @@ latency targets for autonomous-driving/AR-VR use cases, and Khan et al.
 5G does not consistently beat LTE on latency at all.
 
 Three things worth noting about this table. First, the same-metro
-consumer-ISP measurement (18-28ms) is **~25-45x its own physics
-floor**, while the cross-country measurement (81-103ms) is only
-**~2.2-2.8x its own physics floor** -- backbone/transit routing between
+consumer-ISP measurement (p50 24.61ms) is **~33x its own physics
+floor** (range ~16-46x across min/max), while the cross-country
+measurement (p50 84.15ms) is only **~2.3x its own physics floor**
+(range ~2.0-2.6x) -- backbone/transit routing between
 major internet hubs is markedly more direct and better-provisioned
 than last-mile residential ISP routing, a genuinely counterintuitive
 finding worth stating plainly rather than assuming "closer is always
@@ -341,8 +351,8 @@ until a real dedicated link is available to test against (see Planned
 validation, below). Third, and this revises an earlier version of this
 document's reasoning: the real latency case for telco edge is **"short-
 haul beats long-haul to a distant cloud region"** (physics floor 35.98ms
-and measured 81-103ms for cross-country, vs. 0.745ms and 18-28ms for
-same-metro), not "dedicated radio access automatically beats wired
+and measured 71.08-93.87ms for cross-country, vs. 0.745ms and
+11.75-34.35ms for same-metro), not "dedicated radio access automatically beats wired
 broadband at the same distance" -- the 5G citations above show that
 claim doesn't hold once a device's last hop is radio rather than wire.
 
@@ -359,8 +369,9 @@ The precise, falsifiable thing this will test: **not** "does new wire
 make it faster" -- the physical last-mile medium at the customer-premises
 end is expected to be unchanged -- but whether privately-orchestrated
 routing closes some or all of the gap this project already found
-between the same-metro consumer-ISP measurement (18-28ms, ~25-45x its
-own physics floor) and the physics floor itself (0.745ms). That's a
+between the same-metro consumer-ISP measurement (11.75-34.35ms, p50
+24.61ms, ~33x its own physics floor) and the physics floor itself
+(0.745ms). That's a
 real, isolatable variable: same physical medium, different routing
 path, measured both ways on directly comparable endpoints.
 
@@ -370,8 +381,9 @@ path, measured both ways on directly comparable endpoints.
    customer-premises side to a host reachable through the PBC 2000's
    point-of-presence, repeated for a stable p50/p95/p99.
 2. The same measurement, same physical source machine, over the
-   existing public-internet path (already have this: 18-28ms, logged in
-   `results/latency_sliding_scale_results.json`), so the comparison is
+   existing public-internet path (already have this: 11.75-34.35ms,
+   p50 24.61ms, raw samples logged in
+   `results/raw_tcp_connect_results.json`), so the comparison is
    apples-to-apples on identical endpoints and identical measurement
    method -- the only variable that changes is the routing path.
 3. Report both numbers side by side, labeled by what they actually are

@@ -67,7 +67,8 @@ measure defect-detection accuracy, and make no claim to.
 | `scripts/inspection_workload.py` | Workload foundation | Real single-stream throughput and latency of the anomaly-scoring model on one RTX PRO 6000 Blackwell GPU, plus raw/JPEG/output byte counts per frame |
 | `scripts/breakeven_and_egress_calculator.py` | #1 Fleet-density break-even, #5 Data-reduction/egress-savings | Utilization % above which owning the GPU beats renting it on AWS on-demand; real cloud egress cost avoided by filtering locally vs. streaming full video |
 | `scripts/latency_server.py` + `scripts/latency_client.py` | #3 One-way latency profiler (wired broadband only -- see correction) | Real round-trip latency over a real network path between a client machine and the GPU host, decomposed into network overhead vs. server-measured processing time. **See the correction below -- the original run's methodology mismeasured this, and its "WiFi" label was never actually true.** |
-| `scripts/latency_sliding_scale.py` | #3, corrected | A sliding scale of network latency by real physical distance: a computed physics floor, two real no-tunnel measurements (same-metro and cross-country), the original SSH-tunneled figure relabeled as a test-harness artifact, one explicitly modeled (not measured) dedicated-WIRED-backhaul estimate, and real published third-party figures for private-5G radio-access edge latency |
+| `scripts/raw_tcp_connect_test.py` | #3 supporting measurement | The actual raw-sample TCP-connect timing test (n=30 each) behind the same-metro and cross-country numbers in the sliding-scale table; output saved to `results/raw_tcp_connect_results.json` so those numbers are independently checkable, not just quoted from an earlier unsaved run |
+| `scripts/latency_sliding_scale.py` | #3, corrected | A sliding scale of network latency by real physical distance: a computed physics floor, two real no-tunnel measurements (same-metro and cross-country, sourced from `raw_tcp_connect_test.py`'s saved output), the original SSH-tunneled figure relabeled as a test-harness artifact, one explicitly modeled (not measured) dedicated-WIRED-backhaul estimate, and real published third-party figures for private-5G radio-access edge latency |
 | `scripts/latency_maiaedge_validation.py` | #3, planned real validation | **Not yet run.** Written ahead of hardware landing (a MaiaEdge PBC 124-C + PBC 2000 pair) to turn the modeled dedicated-backhaul estimate into a real, falsifiable measurement -- same physical medium, same source machine, private SD-Ethernet routing vs. public-internet routing, isolating the one variable that matters |
 
 See `docs/methodology.md` for exact run conditions, and `results/` for
@@ -94,10 +95,11 @@ the raw JSON output of every run.
   89ms "network overhead" figure was mostly a measurement of its own
   test harness (SSH tunnel protocol overhead), not of network distance.
   A follow-up diagnostic found the real no-tunnel latency on the same
-  physical path is 18-28ms. See `docs/methodology.md`'s "Correction"
-  section for the full finding and the corrected sliding-scale table.
-  The original figure is kept in the repo, relabeled, rather than
-  deleted.
+  physical path is 11.75-34.35ms (p50 24.61ms, n=30, raw samples in
+  `results/raw_tcp_connect_results.json`). See `docs/methodology.md`'s
+  "Correction" section for the full finding and the corrected
+  sliding-scale table. The original figure is kept in the repo,
+  relabeled, rather than deleted.
 - The "dedicated wired edge backhaul" latency tier (the few-miles,
   sub-10ms case) is a **modeled estimate, not a measurement** -- no real
   dedicated (non-consumer-ISP) wired link was available to test against.
@@ -106,7 +108,7 @@ the raw JSON output of every run.
   actually mean) were found and cited: a real field trial measured
   20.4ms RTT on a private, dedicated 5G network -- comparable to or
   worse than this project's own measured same-metro WIRED consumer-ISP
-  RTT (18-28ms). Radio access has its own latency floor (scheduling,
+  RTT (11.75-34.35ms, p50 24.61ms). Radio access has its own latency floor (scheduling,
   TTI, HARQ) that wired fiber doesn't -- "dedicated" doesn't
   automatically mean "fast" once the last hop is radio, not wire.
 - The break-even calculator prices only the bare GPU (hardware

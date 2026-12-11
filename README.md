@@ -66,7 +66,8 @@ measure defect-detection accuracy, and make no claim to.
 |---|---|---|
 | `scripts/inspection_workload.py` | Workload foundation | Real single-stream throughput and latency of the anomaly-scoring model on one RTX PRO 6000 Blackwell GPU, plus raw/JPEG/output byte counts per frame |
 | `scripts/breakeven_and_egress_calculator.py` | #1 Fleet-density break-even, #5 Data-reduction/egress-savings | Utilization % above which owning the GPU beats renting it on AWS on-demand; real cloud egress cost avoided by filtering locally vs. streaming full video |
-| `scripts/latency_server.py` + `scripts/latency_client.py` | #3 One-way latency profiler (WiFi/broadband only) | Real round-trip latency over a real network path between a client machine and the GPU host, decomposed into network overhead vs. server-measured processing time |
+| `scripts/latency_server.py` + `scripts/latency_client.py` | #3 One-way latency profiler (WiFi/broadband only) | Real round-trip latency over a real network path between a client machine and the GPU host, decomposed into network overhead vs. server-measured processing time. **See the correction below -- the original run's methodology mismeasured this.** |
+| `scripts/latency_sliding_scale.py` | #3, corrected | A sliding scale of network latency by real physical distance: a computed physics floor, two real no-tunnel measurements (same-metro and cross-country), the original SSH-tunneled figure relabeled as a test-harness artifact, and one explicitly modeled (not measured) dedicated-MEC-backhaul estimate |
 
 See `docs/methodology.md` for exact run conditions, and `results/` for
 the raw JSON output of every run.
@@ -85,6 +86,18 @@ the raw JSON output of every run.
   this pass is WiFi/broadband only. Any cellular/5G figures referenced
   elsewhere would need to come from `netem`-emulated profiles, clearly
   labeled as emulated, not measured -- none have been produced yet.
+- **Correction:** the original one-way latency profiler's published
+  89ms "network overhead" figure was mostly a measurement of its own
+  test harness (SSH tunnel protocol overhead), not of network distance.
+  A follow-up diagnostic found the real no-tunnel latency on the same
+  physical path is 18-28ms. See `docs/methodology.md`'s "Correction"
+  section for the full finding and the corrected sliding-scale table.
+  The original figure is kept in the repo, relabeled, rather than
+  deleted.
+- The "dedicated telco MEC backhaul" latency tier (the few-miles,
+  sub-10ms case) is a **modeled estimate, not a measurement** -- no real
+  dedicated (non-consumer-ISP) link was available to test against.
+  Stated as a gap, not papered over.
 - The break-even calculator prices only the bare GPU (hardware
   amortization + power), not a full system TCO (chassis, networking,
   labor, facility overhead beyond electricity). See

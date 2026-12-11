@@ -213,3 +213,49 @@ cellular/5G numbers are claimed as measured anywhere in this repo.
   network adds 90ms on any WiFi/broadband path" -- it is specific to
   this exact path and tunnel method, and is explicitly flagged as an
   upper bound, not a general figure.
+
+### Correction: the 89ms figure above is mostly a test-harness artifact, not a distance measurement
+
+A follow-up diagnostic (2026-12-11, `scripts/latency_sliding_scale.py`)
+found that the figure above was dominated by something other than
+network distance. Raw TCP connect timing to the same host, on the same
+physical path, with **no SSH tunnel**, measured **18-28ms** -- not
+89-105ms. The SSH local-port-forward used to reach the server was
+itself adding roughly **60-80ms of per-request protocol overhead**
+(fresh SSH channel negotiation per connection), which is a property of
+how a researcher reached a private dev box, not a property of the
+network or of any real production deployment. No production system
+would serve inference traffic through an SSH tunnel; a real deployment
+would use a direct TLS endpoint or a telco's own private network path,
+neither of which resembles what was measured. This is stated directly
+rather than quietly revised, because it's exactly the kind of
+measurement error this project's own standards exist to catch.
+
+The corrected picture, built as an explicit sliding scale by real
+distance rather than one number (full detail and reasoning in
+`scripts/latency_sliding_scale.py` and
+`results/latency_sliding_scale_results.json`):
+
+| Tier | Distance | Status | RTT |
+|---|---|---|---|
+| Physics floor, same-metro | 74.8km / 46.4mi | computed (hard lower bound) | 0.745ms |
+| Real same-metro, consumer ISP | 74.8km / 46.4mi | **measured, no tunnel** | 18-28ms |
+| SSH-tunneled test-harness artifact | 74.8km / 46.4mi | measured, but of the wrong thing -- see above | 105.26ms p50 |
+| Modeled dedicated telco MEC backhaul | a few miles (typical siting) | **modeled, not measured** -- no real dedicated link was available to test | ~2-5ms (estimate, shown with its reasoning, not asserted as fact) |
+| Physics floor, cross-country | 3613.2km / 2243.8mi | computed (hard lower bound) | 35.98ms |
+| Real cross-country, public internet | 3613.2km / 2243.8mi | **measured, no tunnel, real AWS us-east-1 endpoint** | 81-103ms |
+
+Two things worth noting about this table. First, the same-metro
+consumer-ISP measurement (18-28ms) is **~25-45x its own physics
+floor**, while the cross-country measurement (81-103ms) is only
+**~2.2-2.8x its own physics floor** -- backbone/transit routing between
+major internet hubs is markedly more direct and better-provisioned
+than last-mile residential ISP routing, a genuinely counterintuitive
+finding worth stating plainly rather than assuming "closer is always
+proportionally better." Second, this directly supports the intuition
+that a few miles of real distance on **dedicated, non-consumer-ISP**
+infrastructure (an actual telco MEC backhaul link) should plausibly
+land under 10ms -- the physics backs that up completely -- but that
+specific claim remains a modeled estimate, not a measurement, until a
+real dedicated link is available to test against. That gap is stated
+openly above, not glossed over.

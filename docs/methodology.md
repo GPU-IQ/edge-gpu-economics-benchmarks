@@ -259,3 +259,40 @@ land under 10ms -- the physics backs that up completely -- but that
 specific claim remains a modeled estimate, not a measurement, until a
 real dedicated link is available to test against. That gap is stated
 openly above, not glossed over.
+
+### Planned validation: a real private-Ethernet path, not another model
+
+A real test of the "dedicated, non-consumer-ISP" tier is in progress,
+not yet run. Hardware: a MaiaEdge PBC 124-C (customer-premises unit)
+pairing with a PBC 2000 (operator point-of-presence / data-center unit)
+-- MaiaEdge's "SD-Ethernet" architecture, which provisions a privately
+orchestrated Layer 2 path across carrier infrastructure, explicitly
+designed to run "over available transport without new fiber builds."
+
+The precise, falsifiable thing this will test: **not** "does new wire
+make it faster" -- the physical last-mile medium at the customer-premises
+end is expected to be unchanged -- but whether privately-orchestrated
+routing closes some or all of the gap this project already found
+between the same-metro consumer-ISP measurement (18-28ms, ~25-45x its
+own physics floor) and the physics floor itself (0.745ms). That's a
+real, isolatable variable: same physical medium, different routing
+path, measured both ways on directly comparable endpoints.
+
+**Test protocol, to run once hardware is live:**
+1. Raw TCP connect timing (same method as the rest of this benchmark --
+   no SSH tunnel, no application-layer overhead) from the
+   customer-premises side to a host reachable through the PBC 2000's
+   point-of-presence, repeated for a stable p50/p95/p99.
+2. The same measurement, same physical source machine, over the
+   existing public-internet path (already have this: 18-28ms, logged in
+   `results/latency_sliding_scale_results.json`), so the comparison is
+   apples-to-apples on identical endpoints and identical measurement
+   method -- the only variable that changes is the routing path.
+3. Report both numbers side by side, labeled by what they actually are
+   (private SD-Ethernet path vs. public-internet path, same physical
+   medium), not as a distance comparison -- distance is not what's
+   being tested here.
+4. If the result lands close to the physics floor, that's real evidence
+   for the "dedicated backhaul" tier this project has so far only
+   modeled. If it doesn't, that's equally worth reporting -- this test
+   is designed to be falsifiable, not to confirm what's already modeled.
